@@ -234,7 +234,7 @@ Open Incursion operates under a **sole-maintainer** governance model:
 Open Incursion is licensed under the **Apache License, Version 2.0** (`Apache-2.0`).
 
 - See [LICENSE](LICENSE) for the complete official license text.
-- See [NOTICE](NOTICE) and the [Engineering Baseline](docs/reports/engineering-baseline.md) for open-source attributions and the integrated OpenClone engineering foundation.
+- See [NOTICE](NOTICE) and the [Engineering Baseline](docs/reports/engineering-baseline.md) for open-source attributions and historical engineering records.
 
 ---
 
