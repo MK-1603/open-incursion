@@ -1,0 +1,81 @@
+name: Rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_commit:
+        description: "Commit SHA on main to revert"
+        required: true
+        type: string
+      reason:
+        description: "Reason for rollback"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  create-revert-pr:
+    name: Create Controlled Revert PR
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate commit and create revert branch
+        id: revert
+        shell: bash
+        env:
+          TARGET_COMMIT: ${{ inputs.target_commit }}
+          REASON: ${{ inputs.reason }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$TARGET_COMMIT" =~ ^[0-9a-fA-F]{7,40}$ ]]; then
+            echo "::error::Invalid commit SHA format."
+            exit 1
+          fi
+          git cat-file -e "${TARGET_COMMIT}^{commit}"
+          PREV_HEAD=$(git rev-parse HEAD)
+          BRANCH="rollback/revert-${TARGET_COMMIT:0:7}-${GITHUB_RUN_NUMBER}"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git revert --no-edit "$TARGET_COMMIT"
+          git push origin "$BRANCH"
+
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+          echo "prev_head=$PREV_HEAD" >> "$GITHUB_OUTPUT"
+
+      - name: Open Revert Pull Request
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        env:
+          TARGET_COMMIT: ${{ inputs.target_commit }}
+          REASON: ${{ inputs.reason }}
+          BRANCH: ${{ steps.revert.outputs.branch }}
+          PREV_HEAD: ${{ steps.revert.outputs.prev_head }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const target = process.env.TARGET_COMMIT;
+            const reason = process.env.REASON;
+            const branch = process.env.BRANCH;
+            const prevHead = process.env.PREV_HEAD;
+
+            const pr = await github.rest.pulls.create({
+              owner,
+              repo,
+              title: `revert: rollback commit ${target.slice(0, 7)}`,
+              head: branch,
+              base: 'main',
+              body: `## Controlled Rollback\n\n- **Reverted Commit:** \`${target}\`\n- **Previous Production HEAD:** \`${prevHead}\`\n- **Reason:** ${reason}\n\n> Created via \`Rollback\` workflow. History is preserved; review and merge after checks pass.`,
+            });
+
+            await core.summary
+              .addHeading('Rollback PR Created')
+              .addRaw(`- **PR:** #${pr.data.number}\n- **Reverted Commit:** \`${target}\`\n- **Previous Production HEAD:** \`${prevHead}\`\n`)
+              .write();
