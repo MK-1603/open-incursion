@@ -1,0 +1,67 @@
+name: Auto Merge
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  evaluate-auto-merge:
+    name: Evaluate Conditional Auto-Merge
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft
+    steps:
+      - name: Evaluate PR risk and enable squash auto-merge if eligible
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const { owner, repo } = context.repo;
+
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner,
+              repo,
+              pull_number: pr.number,
+              per_page: 100,
+            });
+
+            const highRiskPatterns = [
+              /^\.github\/workflows\//,
+              /^LICENSE$/,
+              /^SECURITY\.md$/,
+              /^\.github\/dependabot\.yml$/,
+            ];
+
+            const highRiskFiles = files
+              .map((f) => f.filename)
+              .filter((name) => highRiskPatterns.some((re) => re.test(name)));
+
+            if (highRiskFiles.length > 0) {
+              const list = highRiskFiles.map((f) => `- \`${f}\``).join('\n');
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number: pr.number,
+                body: `### Maintainer Approval Required\n\nThis PR modifies high-risk governance, licensing, or workflow files and is **excluded from automatic merging**:\n${list}\n\nPlease review and merge manually after all required checks pass.`,
+              });
+              core.info(`High-risk files detected; auto-merge skipped: ${highRiskFiles.join(', ')}`);
+              return;
+            }
+
+            await github.graphql(
+              `mutation($prId: ID!) {
+                enablePullRequestAutoMerge(input: { pullRequestId: $prId, mergeMethod: SQUASH }) {
+                  pullRequest { number autoMergeRequest { enabledAt } }
+                }
+              }`,
+              { prId: pr.node_id }
+            );
+            core.info(`Squash auto-merge enabled for PR #${pr.number}.`);
