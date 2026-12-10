@@ -1,0 +1,51 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Private Local Configuration
+.local/
+*.local.json
+*.local.yaml
+*.local.yml
+
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Build Outputs & Coverage
+dist/
+build/
+out/
+coverage/
+*.tsbuildinfo
+
+# Caches & Logs
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.eslintcache
+*.log
+logs/
+
+# Local IDE & Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Operating System Artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
