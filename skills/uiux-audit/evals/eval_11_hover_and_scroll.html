@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Eval Fixture</title>
+<style>
+@layer base {
+  :root { color-scheme: dark; --bg-primary: #09090b; --text-primary: #fafafa; --accent-primary: #ffffff; --gutter: clamp(16px, 3vw, 48px); --nav-h: 64px; }
+  html, body { width: 100%; overflow-x: hidden; }
+  header { position: sticky; top: 0; height: 60px; } /* height not using --nav-h */
+  main { padding-inline: var(--gutter); }
+  .hero { min-height: calc(100dvh - var(--nav-h)); }
+  :focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+  .ui-skeleton { animation: shimmer 1.2s infinite; }
+  @keyframes shimmer { from { opacity: 0.6; } to { opacity: 1; } }
+  button:hover { transform: translateY(-1px); }
+  @media (forced-colors: active) { .btn { border-color: ButtonText; } }
+  @media (prefers-reduced-motion: reduce) { .ui-skeleton { animation: none; } }
+}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<header><nav aria-label="Primary"><a href="#main">Home</a><a href="#footer">About</a></nav></header>
+<main id="main" class="hero">
+  <h1>Clean Reference Page</h1>
+  <p>Authentic domain interface.</p>
+  <div role="status" aria-live="polite">Ready</div>
+</main>
+<footer id="footer"><a href="#contact">Contact &amp; Privacy</a></footer>
+</body>
+</html>

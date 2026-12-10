@@ -1,0 +1,98 @@
+{
+  "clean_reference": "eval_clean_reference.html",
+  "cases": [
+    {
+      "file": "eval_01_missing_lang_and_main.html",
+      "expected_rules": [
+        "wcag-main-landmark",
+        "wcag-html-lang"
+      ]
+    },
+    {
+      "file": "eval_02_clickable_div.html",
+      "expected_rules": [
+        "clickable-div-span"
+      ]
+    },
+    {
+      "file": "eval_03_missing_img_alt_and_dims.html",
+      "expected_rules": [
+        "img-missing-alt",
+        "img-missing-dimensions"
+      ]
+    },
+    {
+      "file": "eval_04_unlabeled_form.html",
+      "expected_rules": [
+        "unlabeled-form-control"
+      ]
+    },
+    {
+      "file": "eval_05_focus_outline_suppressed.html",
+      "expected_rules": [
+        "focus-visible-missing",
+        "outline-suppressed"
+      ]
+    },
+    {
+      "file": "eval_06_low_contrast_and_apca.html",
+      "expected_rules": [
+        "apca-body-contrast"
+      ]
+    },
+    {
+      "file": "eval_07_layout_thrashing_no_reduced_motion.html",
+      "expected_rules": [
+        "layout-thrashing-keyframe",
+        "missing-reduced-motion"
+      ]
+    },
+    {
+      "file": "eval_08_zoom_disabled_overflow.html",
+      "expected_rules": [
+        "zoom-disabled-meta",
+        "missing-overflow-x-guard"
+      ]
+    },
+    {
+      "file": "eval_09_slop_and_lorem.html",
+      "expected_rules": [
+        "placeholder-copy-detected",
+        "ai-slop-purple-gradient",
+        "ai-slop-blur-blob"
+      ]
+    },
+    {
+      "file": "eval_10_dragging_no_alt_and_blocking_script.html",
+      "expected_rules": [
+        "wcag-257-dragging",
+        "render-blocking-script"
+      ]
+    },
+    {
+      "file": "eval_11_hover_and_scroll.html",
+      "expected_rules": [
+        "unguarded-hover-media",
+        "overflow-x-hidden-sticky",
+        "header-nav-h-mismatch"
+      ]
+    },
+    {
+      "file": "eval_12_forced_colors_and_theming.html",
+      "expected_rules": [
+        "missing-forced-colors",
+        "missing-color-scheme",
+        "missing-aria-live",
+        "missing-prepaint-theme-init"
+      ]
+    },
+    {
+      "file": "eval_13_rtl_and_security_ui.html",
+      "expected_rules": [
+        "directional-css-only",
+        "unsafe-target-blank",
+        "ai-ui-unsanitized-html"
+      ]
+    }
+  ]
+}
