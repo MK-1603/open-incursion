@@ -14,11 +14,7 @@ Public `main` history is **never** rewritten or force-pushed.
 
 ## 2. Backup & Disaster Recovery
 
-- **Public Repository (`MK-1603/open-incursion`):** Maintain an offline/mirror clone (`git clone --mirror`) on encrypted storage. Never store backup credentials inside either repository.
-- **Private Repository (`MK-1603/open-incursion-private`):** Maintain an encrypted offline mirror backup of the `temp` branch and internal resources.
+- **Canonical Repository (`MK-1603/open-incursion`):** Maintain an offline/mirror clone (`git clone --mirror`) covering both `main` and `temp` on encrypted storage. Never store backup credentials inside the repository.
 - **Release Tag Preservation:** Fetch and back up tags regularly (`git fetch --tags --prune`). Never delete published release tags.
-- **Credential Recovery:** If `PUBLIC_REPO_TOKEN` or any GitHub credential is compromised or lost:
-  1. Immediately revoke the compromised token in GitHub Settings.
-  2. Generate a new narrowly scoped fine-grained PAT (or GitHub App credential) limited to `MK-1603/open-incursion` (`Contents: Read & Write`, `Pull Requests: Read & Write`).
-  3. Update `PUBLIC_REPO_TOKEN` in `open-incursion-private` repository Actions secrets.
+- **Credential Recovery:** If any GitHub token or credential is compromised or lost, immediately revoke it in GitHub Settings and generate a new narrowly scoped credential.
 - **Workflow & Repository Restoration:** Re-apply `.github/workflows/` and repository rulesets from the verified local/mirror backup, then re-run CI and Security workflows to confirm green status.

@@ -1,13 +1,15 @@
 # Security Policy
 
-## Scope and Architecture
+## Scope and Visibility
 
-Open Incursion follows a strict two-repository separation:
+Open Incursion uses a single public repository (`MK-1603/open-incursion`) with two branches:
 
-- **Public repository (`MK-1603/open-incursion`):** Contains public documentation, approved branding assets, governance files, and approved public releases.
-- **Private development repository (`open-incursion-private`):** Contains internal development work, experimental implementations, and confidential engineering resources.
+- **`main`:** Public production branch.
+- **`temp`:** Public development and testing branch.
 
-Publicly published files in this repository are open-source under the [Apache License 2.0](LICENSE) and may be cloned and reused under its terms. Confidential or proprietary components remain outside this public repository.
+Because the entire repository is public, **both `main` and `temp` are publicly visible**. Never commit API keys, passwords, private credentials, personal secrets, or confidential internal resources to either branch.
+
+Published files in this repository are open-source under the [Apache License 2.0](LICENSE) and may be cloned and reused under its terms.
 
 ## Supported Versions
 
