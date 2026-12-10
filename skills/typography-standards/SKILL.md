@@ -15,13 +15,13 @@ maturity: L5_VERIFIED
 
 ## Foundational Token Architecture & Visual Invariants
 
-This document establishes the canonical token architecture, spacing rhythm, and interaction contracts for user interfaces engineered within OpenClone.
+This document establishes the canonical token architecture, spacing rhythm, and interaction contracts for user interfaces engineered within Open Incursion.
 
 ---
 
 ## 1. Spatial Grid & Spacing Rhythm
 
-OpenClone adopts a strict **8-point spatial grid** (with a 4-point half-step for micro-adjustments). Arbitrary pixel values (e.g., `margin-top: 13px`) are strictly prohibited.
+Open Incursion adopts a strict **8-point spatial grid** (with a 4-point half-step for micro-adjustments). Arbitrary pixel values (e.g., `margin-top: 13px`) are strictly prohibited.
 
 ```css
 :root {
@@ -38,7 +38,7 @@ OpenClone adopts a strict **8-point spatial grid** (with a 4-point half-step for
 }
 ```
 
-*Canonical source of truth: `src/openclone/uiux/tokens.py` (`CANONICAL_SPACING_SCALE`, `CANONICAL_TYPOGRAPHY_SCALE`, `LAYOUT_EDGE_TOKENS`).*
+*Canonical source of truth: `src/open_incursion/uiux/tokens.py` (`CANONICAL_SPACING_SCALE`, `CANONICAL_TYPOGRAPHY_SCALE`, `LAYOUT_EDGE_TOKENS`).*
 
 ## 2. Type Scale, Measure & Modern Wrapping
 

@@ -40,4 +40,4 @@ Governs transactional and system email infrastructure, MIME composition, deliver
 - **Provider Adapters:** Decoupled support for Resend, Amazon SES, SendGrid, Mailgun, and Postmark.
 
 ## 3. Engine Reference
-- `src/openclone/communication/providers.py` (`ResendEmailProvider`, `BaseEmailProvider`)
+- `src/open_incursion/communication/providers.py` (`ResendEmailProvider`, `BaseEmailProvider`)

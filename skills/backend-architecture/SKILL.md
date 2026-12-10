@@ -46,7 +46,7 @@ verification:
 
 # Backend Architecture Engineering — Specialist Skill
 **Version:** `1.0.0` | **Category:** `backend` | **Maturity:** `L5_VERIFIED`  
-**Governing Standard:** OpenClone Backend & System Design Intelligence  
+**Governing Standard:** Open Incursion Backend & System Design Intelligence  
 **Workforce Alignment:** `principal-architect`, `backend-architect`, `backend-engineer`
 
 ---

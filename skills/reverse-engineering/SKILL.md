@@ -14,7 +14,7 @@ maturity: L5_VERIFIED
 **Catalogue Reference:** `docs/engineering-coverage/CATALOGUE.md` (`SPECIFICATIONS/52-reverse-engineering.md`)
 
 ## 1. Purpose
-Inspects existing/brownfield repositories (`src.openclone.reverse_engineering.ReverseEngineeringEngine`) to extract file/language inventory, package managers, entrypoints, dependencies, AST symbols, import & call graphs, dead-code/duplicate blocks, SQL/ORM schemas, REST API routes, security risks, and C4 Markdown dossiers before modification.
+Inspects existing/brownfield repositories (`src.open_incursion.reverse_engineering.ReverseEngineeringEngine`) to extract file/language inventory, package managers, entrypoints, dependencies, AST symbols, import & call graphs, dead-code/duplicate blocks, SQL/ORM schemas, REST API routes, security risks, and C4 Markdown dossiers before modification.
 
 ## 2. Trigger Conditions
 - **Triggers:** `reverse engineering`, `reverse-analyze`, `brownfield`, `existing codebase`, `codebase discovery`, `ast analysis`, `import graph`, `technical debt`, `inspect repo`
@@ -25,7 +25,7 @@ Inspects existing/brownfield repositories (`src.openclone.reverse_engineering.Re
 - Explicit `ExecutionLevel` (`LEVEL_1_STATIC`, `LEVEL_2_RUNTIME`, `LEVEL_3_DEEP`) and `human_approved: bool` for runtime/deep analysis.
 
 ## 4. Required Tools
-- `src.openclone.reverse_engineering.ReverseEngineeringEngine`
+- `src.open_incursion.reverse_engineering.ReverseEngineeringEngine`
 - Inspectors: `RepositoryInspector`, `ManifestInspector`, `AstInspector`, `DataModelInspector`, `ApiRouteInspector`, `SecurityInspector`, `ArchitectureGraphInspector`
 - `REAReverseEngineeringEngine` (authorized artifact header & string extraction)
 

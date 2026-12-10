@@ -35,4 +35,4 @@ Governs SMS messaging, multi-part segmentation, OTP verification workflows, carr
 - **Provider Integration:** Twilio, Vonage, Plivo, and AWS End User Messaging adapters.
 
 ## 3. Engine Reference
-- `src/openclone/communication/providers.py` (`TwilioSmsProvider`, `BaseSmsProvider`)
+- `src/open_incursion/communication/providers.py` (`TwilioSmsProvider`, `BaseSmsProvider`)

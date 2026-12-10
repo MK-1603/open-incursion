@@ -9,7 +9,7 @@ version: 1.0.0
 ## Overview
 # SaaS Security Baseline & Verification Checklist
 **19 Essential Controls + Mature Application Security Standards**  
-*OpenClone Global Security Intelligence | Defensible Security by Construction*
+*Open Incursion Global Security Intelligence | Defensible Security by Construction*
 
 ---
 

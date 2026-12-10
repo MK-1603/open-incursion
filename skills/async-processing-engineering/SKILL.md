@@ -48,7 +48,7 @@ verification:
 
 # Asynchronous Processing & Messaging — Specialist Skill
 **Version:** `1.0.0` | **Category:** `backend` | **Maturity:** `L5_VERIFIED`  
-**Governing Standard:** OpenClone Backend & Distributed Intelligence  
+**Governing Standard:** Open Incursion Backend & Distributed Intelligence  
 **Workforce Alignment:** `backend-engineer`, `distributed-systems-engineer`
 
 ---

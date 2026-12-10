@@ -35,5 +35,5 @@ Governs multi-channel dispatch, priority queuing, provider failover, and deliver
 - **Automated Failover:** Gracefully degrade to secondary providers on transient carrier or gateway errors.
 
 ## 3. Engine Reference
-- `src/openclone/communication/dispatcher.py` (`NotificationDispatcher`, `DeliveryLedger`)
-- `src/openclone/communication/providers.py` (`ProviderFailoverManager`)
+- `src/open_incursion/communication/dispatcher.py` (`NotificationDispatcher`, `DeliveryLedger`)
+- `src/open_incursion/communication/providers.py` (`ProviderFailoverManager`)

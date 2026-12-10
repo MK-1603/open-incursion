@@ -45,7 +45,7 @@ verification:
 
 # Caching Engineering — Specialist Skill
 **Version:** `1.0.0` | **Category:** `backend` | **Maturity:** `L5_VERIFIED`  
-**Governing Standard:** OpenClone Backend & Caching Intelligence  
+**Governing Standard:** Open Incursion Backend & Caching Intelligence  
 **Workforce Alignment:** `backend-architect`, `backend-engineer`, `performance-test-engineer`
 
 ---

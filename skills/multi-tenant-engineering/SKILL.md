@@ -45,7 +45,7 @@ verification:
 
 # Multi-Tenant SaaS Engineering — Specialist Skill
 **Version:** `1.0.0` | **Category:** `security` | **Maturity:** `L5_VERIFIED`  
-**Governing Standard:** OpenClone Multi-Tenant SaaS Intelligence  
+**Governing Standard:** Open Incursion Multi-Tenant SaaS Intelligence  
 **Workforce Alignment:** `security-lead`, `database-architect`, `backend-architect`
 
 ---

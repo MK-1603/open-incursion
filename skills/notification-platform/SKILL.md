@@ -35,6 +35,6 @@ Governs the unified notification engine orchestrating business event ingestion, 
 - **Audit Ledger:** SHA-256 hash-chained delivery attempts for end-to-end delivery traceability.
 
 ## 3. Engine Reference
-- `src/openclone/communication/dispatcher.py` (`NotificationDispatcher`, `DeliveryLedger`)
-- `src/openclone/communication/preferences.py` (`PreferenceEngine`)
-- `src/openclone/communication/models.py` (`NotificationPayload`, `UserPreference`)
+- `src/open_incursion/communication/dispatcher.py` (`NotificationDispatcher`, `DeliveryLedger`)
+- `src/open_incursion/communication/preferences.py` (`PreferenceEngine`)
+- `src/open_incursion/communication/models.py` (`NotificationPayload`, `UserPreference`)

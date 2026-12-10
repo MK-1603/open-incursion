@@ -14,7 +14,7 @@ maturity: L5_VERIFIED
 # Motion & Animation Engineering Guide
 
 **Physics Easing, Microinteractions, View Transitions, and Accessibility Standards**  
-*OpenClone Global Design Intelligence | Engineering Purposeful Continuity*
+*Open Incursion Global Design Intelligence | Engineering Purposeful Continuity*
 
 ---
 
@@ -37,7 +37,7 @@ Motion in software interfaces serves three vital functions:
 - **Micro-Interactions** (Button hover, checkbox toggle, chip press): `100ms – 150ms`
 - **Component Expansions** (Accordions, drawers, modal surfaces): `200ms – 300ms` with `--ease-spring: cubic-bezier(0.16, 1, 0.3, 1)` or `linear()` spring curves.
 - **Page / View Transitions** (Cross-document & shared-element): `250ms – 400ms` via `document.startViewTransition` / `view-transition-name`.
-- **Canonical Reference:** See `src/openclone/motion/tokens.py` (`DURATION_TOKENS`, `EASING_TOKENS`, `SPRING_CONFIGS`, `ANIMATION_PRESETS`) and `docs/design-engineering/INTERACTIVE_PATTERNS_AND_BASELINE.md`.
+- **Canonical Reference:** See `src/open_incursion/motion/tokens.py` (`DURATION_TOKENS`, `EASING_TOKENS`, `SPRING_CONFIGS`, `ANIMATION_PRESETS`) and `docs/design-engineering/INTERACTIVE_PATTERNS_AND_BASELINE.md`.
 
 ---
 

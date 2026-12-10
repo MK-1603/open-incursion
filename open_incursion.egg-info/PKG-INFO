@@ -1,0 +1,468 @@
+Metadata-Version: 2.4
+Name: open-incursion
+Version: 0.1.0
+Summary: Open Incursion — AI-native planning, memory, independent review, MCP orchestration, and browser-first platform
+License:                                  Apache License
+                                   Version 2.0, January 2004
+                                http://www.apache.org/licenses/
+        
+           TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+        
+           1. Definitions.
+        
+              "License" shall mean the terms and conditions for use, reproduction,
+              and distribution as defined by Sections 1 through 9 of this document.
+        
+              "Licensor" shall mean the copyright owner or entity authorized by
+              the copyright owner that is granting the License.
+        
+              "Legal Entity" shall mean the union of the acting entity and all
+              other entities that control, are controlled by, or are under common
+              control with that entity. For the purposes of this definition,
+              "control" means (i) the power, direct or indirect, to cause the
+              direction or management of such entity, whether by contract or
+              otherwise, or (ii) ownership of fifty percent (50%) or more of the
+              outstanding shares, or (iii) beneficial ownership of such entity.
+        
+              "You" (or "Your") shall mean an individual or Legal Entity
+              exercising permissions granted by this License.
+        
+              "Source" form shall mean the preferred form for making modifications,
+              including but not limited to software source code, documentation
+              source, and configuration files.
+        
+              "Object" form shall mean any form resulting from mechanical
+              transformation or translation of a Source form, including but
+              not limited to compiled object code, generated documentation,
+              and conversions to other media types.
+        
+              "Work" shall mean the work of authorship, whether in Source or
+              Object form, made available under the License, as indicated by a
+              copyright notice that is included in or attached to the work
+              (an example is provided in the Appendix below).
+        
+              "Derivative Works" shall mean any work, whether in Source or Object
+              form, that is based on (or derived from) the Work and for which the
+              editorial revisions, annotations, elaborations, or other modifications
+              represent, as a whole, an original work of authorship. For the purposes
+              of this License, Derivative Works shall not include works that remain
+              separable from, or merely link (or bind by name) to the interfaces of,
+              the Work and Derivative Works thereof.
+        
+              "Contribution" shall mean any work of authorship, including
+              the original version of the Work and any modifications or additions
+              to that Work or Derivative Works thereof, that is intentionally
+              submitted to Licensor for inclusion in the Work by the copyright owner
+              or by an individual or Legal Entity authorized to submit on behalf of
+              the copyright owner. For the purposes of this definition, "submitted"
+              means any form of electronic, verbal, or written communication sent
+              to the Licensor or its representatives, including but not limited to
+              communication on electronic mailing lists, source code control systems,
+              and issue tracking systems that are managed by, or on behalf of, the
+              Licensor for the purpose of discussing and improving the Work, but
+              excluding communication that is conspicuously marked or otherwise
+              designated in writing by the Licensor as "Not a Contribution."
+        
+              "Contributor" shall mean Licensor and any individual or Legal Entity
+              on behalf of whom a Contribution has been received by Licensor and
+              subsequently incorporated within the Work.
+        
+           2. Grant of Copyright License. Subject to the terms and conditions of
+              this License, each Contributor hereby grants to You a perpetual,
+              worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+              copyright license to reproduce, prepare Derivative Works of,
+              publicly display, publicly perform, sublicense, and distribute the
+              Work and such Derivative Works in Source or Object form.
+        
+           3. Grant of Patent License. Subject to the terms and conditions of
+              this License, each Contributor hereby grants to You a perpetual,
+              worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+              (except as stated in this section) patent license to make, have made,
+              use, offer to sell, sell, import, and otherwise transfer the Work,
+              where such license applies only to those patent claims licensable
+              by such Contributor that are necessarily infringed by their
+              Contribution(s) alone or by combination of their Contribution(s)
+              with the Work to which such Contribution(s) was submitted. If You
+              institute patent litigation against any entity (including a
+              cross-claim or counterclaim in a lawsuit) alleging that the Work
+              or a Contribution incorporated within the Work constitutes direct
+              or contributory patent infringement, then any patent licenses
+              granted to You under this License for that Work shall terminate
+              as of the date such litigation is filed.
+        
+           4. Redistribution. You may reproduce and distribute copies of the
+              Work or Derivative Works thereof in any medium, with or without
+              modifications, and in Source or Object form, provided that You
+              meet the following conditions:
+        
+              (a) You must give any other recipients of the Work or
+                  Derivative Works a copy of this License; and
+        
+              (b) You must cause any modified files to carry prominent notices
+                  stating that You changed the files; and
+        
+              (c) You must retain, in the Source form of any Derivative Works
+                  that You distribute, all copyright, patent, trademark, and
+                  attribution notices from the Source form of the Work,
+                  excluding those notices that do not pertain to any part of
+                  the Work; and
+        
+              (d) If the Work includes a "NOTICE" text file as part of its
+                  distribution, then any Derivative Works that You distribute must
+                  include a readable copy of the attribution NOTICE file contained
+                  within such NOTICE file, excluding any notices that do not
+                  pertain to any part of the Work, in at least one of the
+                  following places: within a NOTICE text file distributed
+                  as part of the Derivative Works; within the Source form or
+                  documentation, if provided along with the Derivative Works; or,
+                  within a display generated by the Derivative Works, if and
+                  wherever such third-party notices normally appear. The contents
+                  of the NOTICE file are for informational purposes only and
+                  do not modify the License. You may add Your own NOTICE
+                  text, provided that it cannot be construed as modifying the
+                  License.
+        
+              You may add Your own copyright statement to Your modifications and
+              may provide additional or different license terms and conditions
+              for use, reproduction, or distribution of Your modifications, or
+              for any such Derivative Works as a whole, provided Your use,
+              reproduction, and distribution of the Work otherwise complies with
+              the conditions stated in this License.
+        
+           5. Submission of Contributions. Unless You explicitly state otherwise,
+              any Contribution intentionally submitted for inclusion in the Work
+              by You to the Licensor shall be under the terms and conditions of
+              this License, without any additional terms or conditions.
+              Notwithstanding the above, nothing herein shall supersede or modify
+              the terms of any separate license agreement you may have executed
+              with Licensor regarding such Contributions.
+        
+           6. Trademarks. This License does not grant permission to use the trade
+              names, trademarks, service marks, or product names of the Licensor,
+              except as required for reasonable and customary use in describing the
+              origin of the Work and reproducing the content of the NOTICE file.
+        
+           7. Disclaimer of Warranty. Unless required by applicable law or
+              agreed to in writing, Licensor provides the Work (and each
+              Contributor provides its Contributions) on an "AS IS" BASIS,
+              WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+              implied, including, without limitation, any warranties or conditions
+              of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+              PARTICULAR PURPOSE. You are solely responsible for determining the
+              appropriateness of using or redistributing the Work and assume any
+              risks associated with Your exercise of permissions under this License.
+        
+           8. Limitation of Liability. In no event and under no theory of
+              liability, whether in contract, tort (including negligence), or
+              otherwise, unless required by applicable law (such as gross
+              negligence or willful misconduct) or agreed to in writing, shall
+              Contributor be liable to You for damages, including any direct,
+              indirect, special, incidental, or consequential damages of any
+              character arising as a result of this License or out of the use or
+              inability to use the Work (including but not limited to damages for
+              loss of goodwill, work stoppage, computer failure or malfunction, or
+              any and all other commercial damages or losses), even if such
+              Contributor has been advised of the possibility of such damages.
+        
+           9. Accepting Warranty or Additional Liability. While redistributing
+              the Work or Derivative Works thereof, You may choose to offer,
+              and charge a fee for, acceptance of support, warranty, indemnity,
+              or other liability obligations and/or rights consistent with this
+              License. However, in accepting such obligations, You may act only
+              on Your own behalf and on Your sole responsibility, not on behalf
+              of any other Contributor, and only if You agree to indemnify,
+              defend, and hold each Contributor harmless for any liability
+              incurred by, or claims asserted against, such Contributor by reason
+              of your accepting any such warranty or additional liability.
+        
+           END OF TERMS AND CONDITIONS
+        
+           APPENDIX: How to apply the Apache License to your work.
+        
+              To apply the Apache License to your work, attach the following
+              boilerplate notice, with the fields enclosed by brackets "[]"
+              replaced with your own identifying information. (Don't include
+              the brackets!)  The text should be enclosed in the appropriate
+              comment syntax for the file format. We also recommend that a
+              file or class name and description of purpose be included on the
+              same "printed page" as the copyright notice for easier
+              identification within third-party archives.
+        
+           Copyright 2026 Sai Krishnan S (MK-1603)
+        
+           Licensed under the Apache License, Version 2.0 (the "License");
+           you may not use this file except in compliance with the License.
+           You may obtain a copy of the License at
+        
+               http://www.apache.org/licenses/LICENSE-2.0
+        
+           Unless required by applicable law or agreed to in writing, software
+           distributed under the License is distributed on an "AS IS" BASIS,
+           WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+           See the License for the specific language governing permissions and
+           limitations under the License.
+        
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Provides-Extra: dev
+Requires-Dist: pytest>=7.0; extra == "dev"
+Dynamic: license-file
+
+<div align="center">
+
+<img src="assets/branding/logo/open-incursion-logo-transparent.png" alt="Open Incursion Logo" width="520" />
+
+# Open Incursion
+
+**One Core. Every Engineering Workflow.**
+
+*An open-source software engineering framework designed to help developers engineer, build, automate, validate, and refine software-based systems across technologies, platforms, and engineering domains.*
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License: Apache 2.0" height="22" /></a>
+  <a href="#project-status"><img src="https://img.shields.io/badge/Status-Early_Foundation-orange.svg" alt="Status: Early Foundation" height="22" /></a>
+  <a href="#maintenance-and-governance"><img src="https://img.shields.io/badge/Governance-Sole_Maintainer-lightgrey.svg" alt="Governance: Sole Maintainer" height="22" /></a>
+</p>
+
+</div>
+
+---
+
+## Table of Contents
+
+- [Introduction](#introduction)
+- [Why Open Incursion?](#why-open-incursion)
+- [Vision and Mission](#vision-and-mission)
+- [What Can You Build?](#what-can-you-build)
+- [How to Use Open Incursion](#how-to-use-open-incursion)
+- [Development Environments](#development-environments)
+- [Examples and Use Cases](#examples-and-use-cases)
+- [Project Documentation](#project-documentation)
+- [Project Status](#project-status)
+- [Security and Privacy](#security-and-privacy)
+- [Maintenance and Governance](#maintenance-and-governance)
+- [License](#license)
+- [Ownership](#ownership)
+- [Closing Statement](#closing-statement)
+
+---
+
+## Introduction
+
+**Open Incursion** is an open-source software engineering framework designed to help developers engineer, build, automate, validate, and refine software-based systems across different technologies, platforms, and engineering domains.
+
+It aims to provide a structured and extensible engineering foundation for creating everything from applications and developer utilities to complex software platforms, automation systems, artificial intelligence solutions, machine learning models, frameworks, libraries, and software engines.
+
+Open Incursion is **not** positioned as merely:
+
+- An AI coding assistant
+- A chatbot
+- A code generator
+- An application builder restricted to one platform
+- A collection of prompts
+- A single-purpose automation tool
+
+Its broader purpose is to support the end-to-end engineering process behind creating and improving reliable software-based systems.
+
+### Intended Audience
+
+Open Incursion is designed for a broad developer audience, including:
+
+- Software engineers and application developers
+- AI, machine learning, and automation engineers
+- Technical teams and solo builders
+
+---
+
+## Why Open Incursion?
+
+Modern software development has access to more knowledge, tooling, and AI capability than ever before. Yet a persistent gap remains between **knowing how to write code** and **consistently engineering reliable software systems**.
+
+When building non-trivial software, teams and solo developers frequently encounter:
+
+- **Inconsistent execution:** Ad-hoc workflows that produce uneven results across tasks, modules, or contributors.
+- **Incomplete implementations:** Solutions that handle the happy path but miss edge cases, error handling, or operational requirements.
+- **Integration issues:** Components that work in isolation but fail when wired together across frontends, backends, data pipelines, or external services.
+- **Insufficient validation:** Missing verification, weak testing discipline, and late discovery of regressions.
+
+Structured engineering processes matter because reliability is rarely an accident. Open Incursion is motivated by the need to bridge the gap between capability and execution—bringing repeatable structure, architectural clarity, and systematic validation to every stage of software creation.
+
+---
+
+## Vision and Mission
+
+- **Vision:** A unified, extensible open-source engineering foundation capable of supporting every software engineering workflow across stacks, platforms, and domains.
+- **Mission:** Equip developers with structured, repeatable engineering workflows that turn concepts into well-architected, validated, and maintainable software systems.
+
+### Core Philosophy
+
+> **From an idea to an engineered system.**
+
+---
+
+## What Can You Build?
+
+Open Incursion is being designed to support a broad spectrum of software engineering domains. The categories below represent the **intended application and engineering scope** of the framework—not currently implemented features:
+
+| Category | Intended Domains |
+| :--- | :--- |
+| **Applications** | Web Applications, Mobile Applications, Desktop Applications, Command-Line Applications |
+| **Platforms & Services** | Backend Systems, SaaS Platforms, Enterprise Applications |
+| **Automation & Intelligence** | Automation Systems, AI Applications, Machine Learning Models |
+| **Core & Tooling** | Software Engines, Frameworks and Libraries, Developer Tools |
+| **Data & Infrastructure** | Data Engineering Systems, Infrastructure Software, Experimental Software |
+
+---
+
+## How to Use Open Incursion
+
+Open Incursion provides a **browser-first engineering intelligence platform** (`Python 3.10+` standard library, zero external runtime dependencies).
+
+### Quick Start (Local Platform & CLI)
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/MK-1603/open-incursion.git
+cd open-incursion
+
+# 2. Install in editable mode with development dependencies
+pip install -e ".[dev]"
+
+# 3. Verify the CLI installation (prints: Open Incursion 0.1.0)
+open-incursion --version
+open-incursion --help
+
+# 4. Run the automated test suite
+python -m pytest tests/ -v
+
+# 5. Start the Open Incursion Web Platform (default: http://127.0.0.1:8787)
+open-incursion
+# Or explicitly with options:
+open-incursion platform --host 127.0.0.1 --port 8787 --env development
+```
+
+### CLI Commands (Implemented vs. Planned)
+
+- **Implemented (`0.1.0`):** `platform` (default when no subcommand is given), `version`, `status`, `doctor`, `agents`, `skills`, `workflows`, `mcp`, `security`, `debug`
+- **Planned (return `not yet implemented`):** `init`, `architecture`, `develop`, `review`, `integrations`, `memory`, `projects`, `repositories`, `config`, `test`, `deploy`
+
+### Core Platform Capabilities
+
+- **CLI & Command Registry (`src/open_incursion/cli/`):** `open-incursion` entrypoint (`pyproject.toml`) with `CommandRegistry` routing implemented platform, inspection, security, and diagnostic commands.
+- **Web Platform & REST/SSE API (`src/open_incursion/platform/server.py`):** Browser UI with live SSE monitoring (`/api/v1/events`), planning execution (`/api/v1/planning/execute`), independent review (`/api/v1/review/run`), security audits (`/api/v1/security/*`), and diagnostics (`/api/v1/debugger/*`).
+- **Master Orchestrator (`src/open_incursion/engine/master.py`):** Coordinates `new_project`, `existing_project` (read-only audit), and `implementation_planning` modes.
+- **Security & RBAC (`src/security/`):** 19 SaaS security controls and deny-by-default RBAC debugger (`12` attack/escalation scenarios).
+- **Diagnostics (`src/debugger/`):** 15-component debugger, root cause analyzer, controlled patch proposals, and regression verification.
+- **MCP & Memory (`src/open_incursion/mcp/`, `src/open_incursion/memory/`):** Truthful MCP connection tracking, read-only Core MCP resources, and versioned project memory.
+
+---
+
+## Development Environments
+
+Open Incursion is intended to integrate across AI-assisted development tools, terminal environments, and major operating systems. Because the implementation is not yet published, **no environment is currently marked as supported or verified**.
+
+### AI-Assisted Development Tools
+
+| Environment | Status | Notes |
+| :--- | :--- | :--- |
+| Antigravity | Planned | Not verified |
+| Claude Code | Planned | Not verified |
+| ChatGPT | Planned | Not verified |
+| Gemini | Planned | Not verified |
+
+### Terminal & Operating Systems
+
+| Category | Status | Notes |
+| :--- | :--- | :--- |
+| Python CLI (`open-incursion`) | Implemented (`0.1.0`) | Core platform, inspection, security, and debug commands active; workflow commands (`init`, `develop`, etc.) planned |
+| Windows / macOS / Linux | Partial | Tested on Python 3.10+ locally; full cross-platform CI matrix planned |
+
+---
+
+## Examples and Use Cases
+
+The scenarios below illustrate the **intended practical use cases** for Open Incursion once the framework is implemented. They are design targets rather than completed demonstrations:
+
+- **Building a web application:** Structuring frontend, API, state management, and verification workflows for a modern web product.
+- **Building a mobile application:** Coordinating cross-platform UI, navigation, device integration, and testing workflows.
+- **Building a desktop application:** Managing native or cross-platform packaging, local persistence, and release validation.
+- **Creating a CLI tool:** Designing argument parsing, command ergonomics, error handling, and automated CLI tests.
+- **Developing an automation system:** Engineering reliable scheduled jobs, event-driven pipelines, and failure recovery.
+- **Developing an AI/ML solution:** Organizing data preparation, model evaluation, inference integration, and guardrails.
+- **Engineering a software engine:** Establishing modular core abstractions, performance benchmarks, and strict interface contracts.
+- **Creating a framework or library:** Enforcing public API design, documentation standards, versioning, and regression suites.
+
+---
+
+## Project Documentation
+
+Existing repository documentation:
+
+- [Repository Overview (README)](README.md)
+- [Architecture Overview](docs/ARCHITECTURE.md)
+- [Engineering Baseline](docs/reports/engineering-baseline.md)
+- [Instruction Governance](docs/architecture/instruction-governance.md)
+- [Repository Structure](REPOSITORY_STRUCTURE.md)
+- [Documentation Governance](DOCUMENTATION_GOVERNANCE.md)
+- [Security Policy](SECURITY.md)
+- [Recovery & Backup Guide](docs/RECOVERY.md)
+- [Apache License 2.0 (LICENSE)](LICENSE)
+- [Security Documentation](documentation/security/SECURITY_ARCHITECTURE.md)
+- [Debugging Documentation](documentation/debugging/DEBUGGER_ARCHITECTURE.md)
+
+---
+
+## Project Status
+
+Open Incursion is at version **`0.1.0`** (active pre-release development) and is **not yet published to PyPI**.
+
+| Status | Items |
+| :--- | :--- |
+| **Available** | `open-incursion` CLI & `PlatformServer` (`src/open_incursion/`), 19-control Security Engine & RBAC Debugger (`src/security/`), 15-component Debugger (`src/debugger/`), curated `agents/`, `skills/`, `mcp/`, `memory/`, `core/`, automated pytest suite (`tests/`), and architecture/security/debugging documentation |
+| **In Development** | Live external provider adapters, expanded UI workflows, and additional CLI subcommands (`init`, `architecture`, `develop`, `review`, `integrations`, `memory`, `projects`, `repositories`, `config`, `test`, `deploy`) |
+| **Planned** | Packaged PyPI/container distribution and verified external IDE extensions |
+
+---
+
+## Security and Privacy
+
+- **Responsible Security Reporting:** If you discover a security concern or potential vulnerability in this repository, please report it responsibly through [GitHub Issues](https://github.com/MK-1603/open-incursion/issues) without publicly disclosing sensitive details.
+- **Avoiding Credential Exposure:** Never commit API keys, tokens, `.env` files, private certificates, or local credentials to the repository. Note that `.gitignore` only prevents untracked files from being staged; it does not protect files that have already been committed.
+- **Configuration Hygiene:** Keep environment-specific secrets and local overrides outside version control.
+- **Public vs. Private Boundary:** This public repository contains public documentation, branding assets, and public interfaces only. Internal or proprietary engineering resources remain outside this public repository.
+
+---
+
+## Maintenance and Governance
+
+Open Incursion operates under a **sole-maintainer** governance model:
+
+- The project is maintained by its original creator, **Sai Krishnan S (MK-1603)**.
+- **External pull requests are not currently accepted.**
+- The maintainer controls project direction, architecture, and releases.
+- Bug reports, feedback, and suggestions may be submitted via [GitHub Issues](https://github.com/MK-1603/open-incursion/issues) for consideration.
+
+---
+
+## License
+
+Open Incursion is licensed under the **Apache License, Version 2.0** (`Apache-2.0`).
+
+See the [LICENSE](LICENSE) file for the complete official license text.
+
+---
+
+## Ownership
+
+- **Maintainer & Copyright Holder:** Sai Krishnan S (MK-1603)
+- **GitHub:** [MK-1603](https://github.com/MK-1603)
+- **Repository:** [https://github.com/MK-1603/open-incursion](https://github.com/MK-1603/open-incursion)
+
+---
+
+## Closing Statement
+
+**One Core. Every Engineering Workflow.**
+
+[https://github.com/MK-1603/open-incursion](https://github.com/MK-1603/open-incursion)

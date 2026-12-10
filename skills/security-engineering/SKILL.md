@@ -26,15 +26,15 @@ supported_environments:
 
 # Security Engineering Skill — Specialist Skill
 **Version:** `2.0.0` | **Category:** `security` | **Maturity:** `L5_VERIFIED`  
-**Governing Standard:** OpenClone Universal Engineering Intelligence  
+**Governing Standard:** Open Incursion Universal Engineering Intelligence  
 
 ## 1. Overview
 Application security, STRIDE threat modeling, authentication, authorization, cryptography, and vulnerability remediation.
 
 ## 2. Integrated Cross-Skill Dependencies
 This skill connects directly with and coordinates the following specialist skills:
-- [saas-security-baseline](file:///d:/New%20folder/OpenClone/skills/saas-security-baseline/SKILL.md)
-- [secure-engineering](file:///d:/New%20folder/OpenClone/skills/secure-engineering/SKILL.md)
+- [saas-security-baseline](../saas-security-baseline/SKILL.md)
+- [secure-engineering](../secure-engineering/SKILL.md)
 
 ## 3. Engineering Workflows & Quality Gates
 1. **Pre-Build Verification:** Validate requirements against architectural standards.

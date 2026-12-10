@@ -13,7 +13,7 @@ maturity: L5_VERIFIED
 **Version:** `2.2.0` | **Category:** `design` | **Precedence:** `9` | **Maturity:** `L5_VERIFIED`  
 **Package Standard:** `npm` only (`npm install`, `npm run build`, never `pnpm`)
 
-This skill establishes OpenClone's unified design, spatial floorplan, and alignment standard. Both `skills/ui-ux-engineering/SKILL.md` and `framework/skills/ui-ux-engineering/SKILL.md` stay strictly synchronized so agents never operate on drifted UI rules.
+This skill establishes Open Incursion's unified design, spatial floorplan, and alignment standard. Both `skills/ui-ux-engineering/SKILL.md` and `framework/skills/ui-ux-engineering/SKILL.md` stay strictly synchronized so agents never operate on drifted UI rules.
 
 ---
 
@@ -83,7 +83,7 @@ To eliminate misaligned grids, uneven left/right edges, and floating elements:
 
 ## 5. End-to-End Stack Workflow Handoff
 
-UI/UX connects directly into OpenClone's step-by-step full-stack pipeline:
+UI/UX connects directly into Open Incursion's step-by-step full-stack pipeline:
 
 1. **Stage 1 — UI/UX Floorplan & Visual Contract (`ui-ux-engineering`):** Define archetype tokens, pre-build spatial floorplan, symmetric edge grid, and interactive state contracts.
 2. **Stage 2 — Frontend Build ([frontend-engineering](../frontend-engineering/SKILL.md)):** Implement components using `npm`, aligned 12-column grids, typed API clients, and zero build/lint errors.

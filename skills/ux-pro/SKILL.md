@@ -53,7 +53,7 @@ verification:
 # UX Pro — Specialist Engineering Skill
 
 **Version:** `1.0.0` | **Category:** `ux` | **Maturity:** `L5_VERIFIED`  
-**Governing Standard:** OpenClone UX & Frontend Engineering Intelligence  
+**Governing Standard:** Open Incursion UX & Frontend Engineering Intelligence  
 **Workforce Alignment:** `ux-researcher`, `ux-designer`
 
 ---

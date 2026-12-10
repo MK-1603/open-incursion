@@ -53,7 +53,7 @@ verification:
 # Responsive Engineering — Specialist Skill
 
 **Version:** `1.0.0` | **Category:** `frontend` | **Maturity:** `L5_VERIFIED`  
-**Governing Standard:** OpenClone UX & Frontend Engineering Intelligence  
+**Governing Standard:** Open Incursion UX & Frontend Engineering Intelligence  
 **Workforce Alignment:** `frontend-engineer`, `ui-designer`, `frontend-test-engineer`
 
 ---

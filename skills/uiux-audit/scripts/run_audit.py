@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OpenClone UI/UX Evidence Runner (D3, D4, D5).
+"""Open Incursion UI/UX Evidence Runner (D3, D4, D5).
 
 Features:
 - 25 specialized static auditors with {rule, severity, selector, evidence, fix, wcag_ref}
@@ -28,7 +28,10 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from src.openclone.uiux.auditors import ALL_SPECIALIZED_AUDITORS
+try:
+    from src.open_incursion.uiux.auditors import ALL_SPECIALIZED_AUDITORS
+except ImportError:  # pragma: no cover - optional UI/UX auditors
+    ALL_SPECIALIZED_AUDITORS = []
 
 
 def probe_runtime_capabilities() -> Dict[str, Any]:
@@ -436,7 +439,7 @@ def render_markdown_report(result: Dict[str, Any]) -> str:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Run OpenClone UI/UX Evidence Audit")
+    parser = argparse.ArgumentParser(description="Run Open Incursion UI/UX Evidence Audit")
     parser.add_argument("--target", required=True, help="HTML/CSS file or directory to audit")
     parser.add_argument("--out-dir", default="", help="Optional directory for findings.json, report.md, trend.json")
     parser.add_argument("--threshold", type=float, default=90.0, help="Pass score threshold (default: 90)")

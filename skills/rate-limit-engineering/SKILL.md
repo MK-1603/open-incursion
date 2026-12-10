@@ -46,7 +46,7 @@ verification:
 
 # Rate Limiting & Traffic Engineering — Specialist Skill
 **Version:** `1.0.0` | **Category:** `backend` | **Maturity:** `L5_VERIFIED`  
-**Governing Standard:** OpenClone Backend & Traffic Intelligence  
+**Governing Standard:** Open Incursion Backend & Traffic Intelligence  
 **Workforce Alignment:** `api-architect`, `security-lead`, `backend-engineer`
 
 ---

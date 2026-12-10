@@ -26,15 +26,15 @@ supported_environments:
 
 # Data Engineering Skill — Specialist Skill
 **Version:** `2.0.0` | **Category:** `data` | **Maturity:** `L5_VERIFIED`  
-**Governing Standard:** OpenClone Universal Engineering Intelligence  
+**Governing Standard:** Open Incursion Universal Engineering Intelligence  
 
 ## 1. Overview
 Data pipelines, ETL/ELT workflows, batch processing, stream ingestion, schema migrations, and analytical datastores.
 
 ## 2. Integrated Cross-Skill Dependencies
 This skill connects directly with and coordinates the following specialist skills:
-- [database-engineering](file:///d:/New%20folder/OpenClone/skills/database-engineering/SKILL.md)
-- [distributed-systems-engineering](file:///d:/New%20folder/OpenClone/skills/distributed-systems-engineering/SKILL.md)
+- [database-engineering](../database-engineering/SKILL.md)
+- [distributed-systems-engineering](../distributed-systems-engineering/SKILL.md)
 
 ## 3. Engineering Workflows & Quality Gates
 1. **Pre-Build Verification:** Validate requirements against architectural standards.

@@ -1,6 +1,6 @@
 """Unified Agent and Skill Registry.
 
-Discovers and normalizes OpenClone agents and skills into structured,
+Discovers and normalizes Open Incursion agents and skills into structured,
 schema-validated platform records without duplicating capabilities.
 """
 from __future__ import annotations
