@@ -6,7 +6,7 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
-  contents: read
+  contents: write
   pull-requests: write
 
 concurrency:
@@ -17,7 +17,7 @@ jobs:
   evaluate-auto-merge:
     name: Evaluate Conditional Auto-Merge
     runs-on: ubuntu-latest
-    if: github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft }}
     steps:
       - name: Evaluate PR risk and enable squash auto-merge if eligible
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
