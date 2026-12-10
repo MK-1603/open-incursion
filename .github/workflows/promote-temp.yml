@@ -1,0 +1,86 @@
+name: Promote Temp to Main
+
+on:
+  push:
+    branches: [temp]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: promote-temp-to-main
+  cancel-in-progress: false
+
+jobs:
+  promote-temp:
+    name: Open & Auto-Merge temp -> main PR
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create or update temp -> main PR and evaluate auto-merge
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+
+            const compare = await github.rest.repos.compareCommitsWithBasehead({
+              owner,
+              repo,
+              basehead: 'main...temp',
+            });
+
+            if (compare.data.ahead_by === 0) {
+              core.info('temp has no commits ahead of main; skipping PR creation.');
+              return;
+            }
+
+            const existing = await github.rest.pulls.list({
+              owner,
+              repo,
+              state: 'open',
+              head: `${owner}:temp`,
+              base: 'main',
+            });
+
+            let pr = existing.data[0];
+            if (!pr) {
+              const created = await github.rest.pulls.create({
+                owner,
+                repo,
+                title: 'chore(release): promote validated temp changes to main',
+                head: 'temp',
+                base: 'main',
+                body: 'Automated promotion PR from `temp` to `main`.\n\n- Requires `Validate Documentation & Structure` and `Secret & Workflow Security Audit` to pass.\n- Automatically squash-merges unless high-risk governance, licensing, or workflow files are modified.',
+              });
+              pr = created.data;
+              core.info(`Created PR #${pr.number}: temp -> main`);
+            } else {
+              core.info(`Using existing open PR #${pr.number}: temp -> main`);
+            }
+
+            const highRiskPatterns = [
+              /^\.github\/workflows\//,
+              /^LICENSE$/,
+              /^SECURITY\.md$/,
+              /^\.github\/dependabot\.yml$/,
+            ];
+
+            const files = (compare.data.files || []).map((f) => f.filename);
+            const highRiskFiles = files.filter((name) =>
+              highRiskPatterns.some((re) => re.test(name))
+            );
+
+            if (highRiskFiles.length > 0) {
+              core.info(`High-risk files changed (${highRiskFiles.join(', ')}); auto-merge skipped.`);
+              return;
+            }
+
+            await github.graphql(
+              `mutation($prId: ID!) {
+                enablePullRequestAutoMerge(input: { pullRequestId: $prId, mergeMethod: SQUASH }) {
+                  pullRequest { number autoMergeRequest { enabledAt } }
+                }
+              }`,
+              { prId: pr.node_id }
+            );
+            core.info(`Squash auto-merge enabled for PR #${pr.number}.`);
