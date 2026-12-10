@@ -1,0 +1,141 @@
+name: CI
+
+on:
+  push:
+    branches: [main, temp]
+  pull_request:
+    branches: [main, temp]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  validate-repository:
+    name: Validate Documentation & Structure
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Run repository & documentation validation
+        shell: python3 {0}
+        run: |
+          import os
+          import re
+          import sys
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          root = Path(".")
+          failures = []
+
+          def record(category, file_path, message, recommendation):
+              failures.append({
+                  "category": category,
+                  "file": file_path,
+                  "message": message,
+                  "recommendation": recommendation,
+              })
+
+          # 1. Required repository files
+          for req in ["README.md", "LICENSE", ".gitignore", "SECURITY.md"]:
+              if not (root / req).is_file():
+                  record("missing-required-file", req, f"Required file '{req}' is missing.", f"Restore '{req}' at repository root.")
+
+          # 2. Accidental sensitive or private-only files
+          forbidden_patterns = [
+              r"(^|/)\.env($|\.)",
+              r"\.(pem|key|p12|pfx)$",
+              r"(^|/)(secrets|credentials)/",
+              r"\.local\.(json|ya?ml)$",
+              r"^open-incursion-brand-assets/",
+          ]
+          for p in root.rglob("*"):
+              if ".git" in p.parts:
+                  continue
+              rel = p.as_posix()
+              if p.name == ".env.example":
+                  continue
+              for pat in forbidden_patterns:
+                  if re.search(pat, rel):
+                      record("forbidden-file", rel, f"Forbidden or sensitive path detected: '{rel}'.", "Remove the file from Git tracking and rotate any exposed credentials.")
+
+          # 3. Branding filename conventions & SVG/XML validity
+          branding_dir = root / "assets" / "branding"
+          if branding_dir.is_dir():
+              for p in branding_dir.rglob("*"):
+                  if p.is_file():
+                      if not re.match(r"^[a-z0-9]+(-[a-z0-9]+)*\.[a-z0-9]+$", p.name):
+                          record("naming-convention", p.as_posix(), f"Asset filename '{p.name}' must use lowercase kebab-case.", "Rename file to lowercase kebab-case.")
+                      if p.suffix.lower() == ".svg":
+                          try:
+                              ET.parse(p)
+                          except ET.ParseError as exc:
+                              record("invalid-svg", p.as_posix(), f"Invalid SVG/XML: {exc}", "Fix XML syntax in the SVG file.")
+
+          # 4. Markdown asset references & internal links
+          def slugify(heading):
+              s = heading.strip().lower()
+              s = re.sub(r"[^\w\s-]", "", s)
+              s = re.sub(r"\s+", "-", s)
+              return s
+
+          for md_name in ["README.md", "SECURITY.md"]:
+              md_path = root / md_name
+              if not md_path.is_file():
+                  continue
+              text = md_path.read_text(encoding="utf-8", errors="replace")
+              headings = {slugify(m.group(1)) for m in re.finditer(r"^#{1,6}\s+(.+)$", text, re.M)}
+
+              # Markdown links [label](target)
+              for m in re.finditer(r"\[[^\]]*\]\(([^)]+)\)", text):
+                  target = m.group(1).strip().split()[0]
+                  if target.startswith(("http://", "https://", "mailto:")):
+                      continue
+                  if target.startswith("#"):
+                      anchor = target[1:]
+                      if anchor not in headings:
+                          record("broken-anchor", md_name, f"Broken internal anchor '#{anchor}'.", f"Update anchor '#{anchor}' in {md_name} to match an existing heading.")
+                  else:
+                      file_part = target.split("#")[0]
+                      if file_part and not (md_path.parent / file_part).exists():
+                          record("broken-link", md_name, f"Broken relative link '{target}'.", f"Fix or remove '{target}' in {md_name}.")
+
+              # HTML <img src="...">
+              for m in re.finditer(r'<img[^>]+src=["\']([^"\']+)["\']', text):
+                  src = m.group(1).strip()
+                  if src.startswith(("http://", "https://")):
+                      continue
+                  if not (md_path.parent / src).exists():
+                      record("missing-asset", md_name, f"Referenced image '{src}' does not exist.", f"Ensure '{src}' exists or update the path in {md_name}.")
+
+          # Write GitHub Step Summary
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          lines = ["## CI Validation Report", ""]
+          lines.append(f"- **Workflow:** `{os.environ.get('GITHUB_WORKFLOW', 'CI')}`")
+          lines.append(f"- **Job:** `Validate Documentation & Structure`")
+          if not failures:
+              lines.append("- **Result:** PASSED")
+              lines.append("")
+              lines.append("All required files, asset references, internal links, filename conventions, and hygiene checks passed.")
+          else:
+              lines.append(f"- **Result:** FAILED ({len(failures)} issue(s))")
+              lines.append("")
+              lines.append("| Category | Affected File | Details | Recommended Correction |")
+              lines.append("| :--- | :--- | :--- | :--- |")
+              for f in failures:
+                  lines.append(f"| `{f['category']}` | `{f['file']}` | {f['message']} | {f['recommendation']} |")
+
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as fh:
+                  fh.write("\n".join(lines) + "\n")
+
+          if failures:
+              for f in failures:
+                  print(f"::error file={f['file']}::[{f['category']}] {f['message']}")
+              sys.exit(1)
+          print("CI validation passed.")

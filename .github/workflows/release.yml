@@ -1,0 +1,46 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Semantic version tag (e.g. 0.1.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  validate-release-readiness:
+    name: Validate Release Readiness
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Check semver & release artifacts
+        shell: python3 {0}
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          import os
+          import re
+          import sys
+
+          version = os.environ["INPUT_VERSION"].strip()
+          if not re.match(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?$", version):
+              print(f"::error::Invalid semantic version '{version}'. Expected MAJOR.MINOR.PATCH.")
+              sys.exit(1)
+
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as fh:
+                  fh.write(
+                      "## Release Readiness Check\n\n"
+                      f"- **Requested Version:** `v{version}`\n"
+                      "- **Status:** Blocked — repository is currently documentation-only with no distributable release artifacts.\n"
+                      "- **Action:** Automated release publishing will activate once distributable artifacts and `CHANGELOG.md` are introduced.\n"
+                  )
+          print(f"Release v{version} blocked: no distributable artifacts exist yet.")
+          sys.exit(1)

@@ -1,0 +1,116 @@
+name: Security
+
+on:
+  push:
+    branches: [main, temp]
+  pull_request:
+    branches: [main, temp]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  secret-and-workflow-audit:
+    name: Secret & Workflow Security Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Scan for exposed secrets & verify workflow hardening
+        shell: python3 {0}
+        run: |
+          import os
+          import re
+          import sys
+          from pathlib import Path
+
+          root = Path(".")
+          findings = []
+
+          secret_patterns = [
+              ("private-key-header", re.compile(r"-----BEGIN (?:RSA |EC |DSA |OPENSSH )?PRIVATE KEY-----")),
+              ("github-token", re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b")),
+              ("github-fine-grained-pat", re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}\b")),
+              ("aws-access-key", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
+          ]
+
+          binary_exts = {".png", ".jpg", ".jpeg", ".gif", ".ico", ".webp", ".woff", ".woff2", ".zip"}
+
+          for p in root.rglob("*"):
+              if ".git" in p.parts or not p.is_file():
+                  continue
+              if p.suffix.lower() in binary_exts:
+                  continue
+              try:
+                  content = p.read_text(encoding="utf-8", errors="ignore")
+              except OSError:
+                  continue
+              for idx, line in enumerate(content.splitlines(), start=1):
+                  for label, pat in secret_patterns:
+                      if pat.search(line):
+                          findings.append({
+                              "category": label,
+                              "file": p.as_posix(),
+                              "line": idx,
+                              "message": f"Potential secret pattern ({label}) detected at line {idx}.",
+                              "recommendation": "Remove the secret immediately, rotate the credential, and rewrite/purge if needed.",
+                          })
+
+          # Verify workflow hardening (permissions + SHA pinning)
+          wf_dir = root / ".github" / "workflows"
+          if wf_dir.is_dir():
+              for wf in sorted(wf_dir.glob("*.yml")):
+                  text = wf.read_text(encoding="utf-8", errors="replace")
+                  if not re.search(r"(?m)^permissions:\s*$", text):
+                      findings.append({
+                          "category": "missing-permissions",
+                          "file": wf.as_posix(),
+                          "line": 1,
+                          "message": "Workflow is missing a top-level 'permissions:' block.",
+                          "recommendation": "Add an explicit least-privilege 'permissions:' block.",
+                      })
+                  for idx, line in enumerate(text.splitlines(), start=1):
+                      m = re.search(r"^\s*-?\s*uses:\s*([^\s#]+)", line)
+                      if m:
+                          ref = m.group(1)
+                          if ref.startswith("./"):
+                              continue
+                          if "@" not in ref or not re.match(r"^[0-9a-f]{40}$", ref.split("@", 1)[1]):
+                              findings.append({
+                                  "category": "unpinned-action",
+                                  "file": wf.as_posix(),
+                                  "line": idx,
+                                  "message": f"Action '{ref}' is not pinned to a full 40-character commit SHA.",
+                                  "recommendation": "Pin the action to its full commit SHA.",
+                              })
+
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          lines = ["## Security Audit Report", ""]
+          lines.append(f"- **Workflow:** `{os.environ.get('GITHUB_WORKFLOW', 'Security')}`")
+          lines.append("- **Job:** `Secret & Workflow Security Audit`")
+          if not findings:
+              lines.append("- **Result:** PASSED")
+              lines.append("")
+              lines.append("No secret patterns detected; all workflows enforce least-privilege permissions and full SHA pinning.")
+          else:
+              lines.append(f"- **Result:** FAILED ({len(findings)} finding(s))")
+              lines.append("")
+              lines.append("| Category | File | Line | Details | Recommended Action |")
+              lines.append("| :--- | :--- | :--- | :--- | :--- |")
+              for f in findings:
+                  lines.append(f"| `{f['category']}` | `{f['file']}` | {f['line']} | {f['message']} | {f['recommendation']} |")
+
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as fh:
+                  fh.write("\n".join(lines) + "\n")
+
+          if findings:
+              for f in findings:
+                  print(f"::error file={f['file']},line={f['line']}::[{f['category']}] {f['message']}")
+              sys.exit(1)
+          print("Security audit passed.")
