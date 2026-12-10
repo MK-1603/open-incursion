@@ -1,0 +1,12 @@
+{
+  "id": "taste-skill",
+  "name": "Taste Skill",
+  "version": "2.6.0",
+  "description": "Professional company websites at the figma.com and x.ai level, checked in a real browser.",
+  "author": "leonxlnx",
+  "engines": {
+    "antigravity": ">=1.0.0"
+  },
+  "skills": ["."],
+  "homepage": "https://github.com/Leonxlnx/taste-skill"
+}

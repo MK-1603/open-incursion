@@ -32,7 +32,7 @@ PLATFORM_SECTIONS: tuple[dict[str, str], ...] = (
     {"id": "automation", "label": "Automation", "path": "/automation", "summary": "Scheduled probes, handoff packaging, and workflow triggers."},
     {"id": "monitoring", "label": "Monitoring", "path": "/monitoring", "summary": "Real-time SSE event stream and connection health."},
     {"id": "configuration", "label": "Configuration", "path": "/configuration", "summary": "Environment URLs, named routes, and runtime settings."},
-    {"id": "security", "label": "Security", "path": "/security", "summary": "Policy engine, env-var credentials, and redaction controls."},
+    {"id": "security", "label": "Security & Debugger", "path": "/security", "summary": "19 SaaS controls, RBAC debugger, 15-component diagnostics, and audit logs."},
     {"id": "execution_history", "label": "Execution History", "path": "/execution-history", "summary": "Audit trail of planning runs and independent reviews."},
 )
 
@@ -536,6 +536,27 @@ class PlatformRequestHandler(BaseHTTPRequestHandler):
             self._handle_sse(once=once)
             return
 
+        if path == "/api/v1/security/overview":
+            self._send_json(HTTPStatus.OK, self.server.orchestrator.security_overview())
+            return
+
+        if path == "/api/v1/security/controls":
+            self._send_json(HTTPStatus.OK, self.server.orchestrator.security_controls())
+            return
+
+        if path == "/api/v1/security/rbac":
+            self._send_json(HTTPStatus.OK, self.server.orchestrator.security_rbac())
+            return
+
+        if path == "/api/v1/debugger/overview":
+            self._send_json(HTTPStatus.OK, self.server.orchestrator.debugger_overview())
+            return
+
+        if path == "/api/v1/debugger/sessions":
+            limit = int(query.get("limit", ["20"])[0])
+            self._send_json(HTTPStatus.OK, self.server.orchestrator.debugger_sessions(limit=limit))
+            return
+
         self._send_json(HTTPStatus.NOT_FOUND, {"error": f"Not found: {path}"})
 
     def do_POST(self) -> None:
@@ -573,6 +594,25 @@ class PlatformRequestHandler(BaseHTTPRequestHandler):
                 },
             )
             self._send_json(HTTPStatus.OK, result)
+            return
+
+        if path == "/api/v1/debugger/diagnose":
+            res = self.server.orchestrator.diagnose(
+                target=body.get("target"),
+                problem_description=str(body.get("problem_description", "")),
+                domains=body.get("domains"),
+                context=body.get("context"),
+            )
+            self._send_json(HTTPStatus.OK, res)
+            return
+
+        if path == "/api/v1/security/ai-review":
+            res = self.server.orchestrator.ai_security_review(
+                target=body.get("target"),
+                provider=body.get("provider"),
+                ai_findings=body.get("ai_findings"),
+            )
+            self._send_json(HTTPStatus.OK, res)
             return
 
         if path == "/api/v1/review/run":

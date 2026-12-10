@@ -7,7 +7,12 @@ from __future__ import annotations
 
 import copy
 import threading
+from pathlib import Path
 from typing import Any
+
+from src.debugger import MasterDebugger
+from src.security import SecurityReviewEngine
+from src.security.rbac_debugger import RbacDebugger
 
 from src.open_incursion.config.urls import UrlConfig
 from src.open_incursion.mcp.client_manager import McpClientManager
@@ -90,6 +95,10 @@ class MasterOrchestrator:
         )
         self.event_publisher = event_publisher or RealtimeEventPublisher()
         self.url_config = url_config or UrlConfig()
+        self.workspace_root = Path.cwd().resolve()
+        self.security_review = SecurityReviewEngine(workspace_root=self.workspace_root)
+        self.rbac_debugger = RbacDebugger()
+        self.debugger = MasterDebugger(workspace_root=self.workspace_root)
 
         # plan_id -> ApprovedImplementationPlan
         self._plans: dict[str, ApprovedImplementationPlan] = {}
@@ -397,4 +406,70 @@ class MasterOrchestrator:
             "mcp_servers": self.get_mcp_servers_status(),
             "providers": self.provider_registry.snapshot(),
             "urls": self.url_config.to_dict() if hasattr(self.url_config, "to_dict") else {},
+            "security": self.security_overview(),
+            "debugger": self.debugger_overview(),
         }
+
+    def security_overview(self) -> dict[str, Any]:
+        return self.security_review.get_overview()
+
+    def security_controls(self) -> dict[str, Any]:
+        return self.security_review.evaluate_all_controls()
+
+    def security_rbac(self) -> dict[str, Any]:
+        return {
+            "matrix": self.rbac_debugger.get_matrix(),
+            "scenarios": self.rbac_debugger.run_all_scenarios(),
+        }
+
+    def debugger_overview(self) -> dict[str, Any]:
+        return self.debugger.get_overview()
+
+    def debugger_sessions(self, limit: int = 20) -> dict[str, Any]:
+        return {"sessions": self.debugger.list_sessions(limit=limit)}
+
+    def diagnose(
+        self,
+        *,
+        target: Any = None,
+        problem_description: str = "",
+        domains: list[str] | None = None,
+        context: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        return self.debugger.diagnose(
+            target=target,
+            problem_description=problem_description,
+            domains=domains,
+            context=context,
+        )
+
+    def ai_security_review(
+        self,
+        *,
+        target: str | None = None,
+        provider: str | None = None,
+        ai_findings: dict[str, Any] | str | None = None,
+    ) -> dict[str, Any]:
+        routing = self.provider_router.route(
+            RoutingRequest(
+                task_category="security_review",
+                required_capabilities=("reasoning",),
+                preferred_provider=provider,
+            )
+        )
+        findings_payload: dict[str, Any] | str = ai_findings or {
+            "target": target or str(self.workspace_root),
+            "claims": [],
+        }
+        validation = self.security_review.validate_ai_review(
+            findings_payload,
+            workspace_root=self.workspace_root,
+        )
+        return {
+            "provider_routing": routing.to_dict() if hasattr(routing, "to_dict") else str(routing),
+            "validation": validation,
+            "ai_certifies_security": False,
+        }
+
+
+MasterEngine = MasterOrchestrator
