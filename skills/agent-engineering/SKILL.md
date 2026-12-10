@@ -11,10 +11,10 @@ maturity: L5_VERIFIED
 # Agent Engineering Skill (`agent-engineering`)
 
 **Version:** `2.2.0` | **Category:** `ai-ml` | **Precedence:** `23` | **Maturity:** `L5_VERIFIED`  
-**Governing Standard:** OpenClone Universal Engineering Intelligence
+**Governing Standard:** Open Incursion Universal Engineering Intelligence
 
 ## 1. Purpose
-Governs multi-agent task delegation, bounded recursion depths, independent cross-verification, and state transitions across OpenClone's 3-level agent hierarchy (`master-orchestrator -> 21 Domain Leads -> Specialists`).
+Governs multi-agent task delegation, bounded recursion depths, independent cross-verification, and state transitions across Open Incursion's 3-level agent hierarchy (`master-orchestrator -> 21 Domain Leads -> Specialists`).
 
 ## 2. Trigger Conditions
 - **Triggers:** `agent engineering`, `multi-agent`, `agent delegation`, `subagents`, `agent handoff`, `orchestrator`, `worker`
@@ -25,12 +25,12 @@ Governs multi-agent task delegation, bounded recursion depths, independent cross
 - Active capability availability verified via `GlobalCapabilityMap`.
 
 ## 4. Required Tools
-- `src.openclone.orchestration.hierarchy.AgentHierarchyManager`
-- `src.openclone.orchestration.capability_map.GlobalCapabilityMap`
-- `src.openclone.harness.engine.HarnessEngine`
+- `src.open_incursion.orchestration.hierarchy.AgentHierarchyManager`
+- `src.open_incursion.orchestration.capability_map.GlobalCapabilityMap`
+- `src.open_incursion.harness.engine.HarnessEngine`
 
 ## 5. Execution Workflow
-1. Verify capability readiness in `GlobalCapabilityMap` (`src/openclone/orchestration/capability_map.py`) before delegating.
+1. Verify capability readiness in `GlobalCapabilityMap` (`src/open_incursion/orchestration/capability_map.py`) before delegating.
 2. Assign task to appropriate Domain Lead or Specialist (`loop-engineering-agent`, `harness-engineering-agent`, `reverse-engineering-agent`, `independent-verifier-agent`).
 3. Enforce recursion limit (`MAX_DELEGATION_DEPTH = 3`) and risk approval boundaries.
 4. Execute inside governed harness ([harness-engineering](../harness-engineering/SKILL.md)).

@@ -47,7 +47,7 @@ verification:
 
 # Backend Observability Engineering — Specialist Skill
 **Version:** `1.0.0` | **Category:** `backend` | **Maturity:** `L5_VERIFIED`  
-**Governing Standard:** OpenClone Observability & SRE Intelligence  
+**Governing Standard:** Open Incursion Observability & SRE Intelligence  
 **Workforce Alignment:** `observability-engineer`, `site-reliability-engineer`
 
 ---

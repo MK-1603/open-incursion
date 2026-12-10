@@ -57,13 +57,13 @@ Enables coding agents to understand natural-language project requests, extract r
 ## Workforce Role Integration
 - **Role Identifier:** `project-intelligence-architect` (PIA-001)
 - **Role Team:** `architecture`
-- **Governance:** Operates under OpenClone Two-Gate Governance:
+- **Governance:** Operates under Open Incursion Two-Gate Governance:
   - **Gate A (Phase-Start Approval):** `approve(PHASE-XX-START)` -> `transition(READY)` -> `complete(SUCCEEDED)`
   - **Gate B (Phase-Completion Acceptance):** `approve(PHASE-XX-COMPLETION)` -> `transition(READY)` -> `complete(SUCCEEDED)`
 
 ## Workflow Procedure
-1. **Understand & Classify:** Run classification via MCP tool `openclone_classify_project` or internal CLI.
-2. **Evaluate Technology:** Run technology evaluation via MCP tool `openclone_evaluate_technology`.
-3. **Route Governance & Workforce:** Compute deterministic domain activation and minimum effective workforce via `openclone_route_project`.
-4. **Generate Four-Set Governed Package:** Run package generation via MCP tool `openclone_generate_package` with modular envelope support (`PROJECT.md`, `Features-List.md`, `Gaps-And-Problems.md`, `Solution-Blueprint.md`, `Project-Requirement.md`, `Tech-Stack.md`, `Decision-Log.md`).
+1. **Understand & Classify:** Run classification via MCP tool `open_incursion_classify_project` or internal CLI.
+2. **Evaluate Technology:** Run technology evaluation via MCP tool `open_incursion_evaluate_technology`.
+3. **Route Governance & Workforce:** Compute deterministic domain activation and minimum effective workforce via `open_incursion_route_project`.
+4. **Generate Four-Set Governed Package:** Run package generation via MCP tool `open_incursion_generate_package` with modular envelope support (`PROJECT.md`, `Features-List.md`, `Gaps-And-Problems.md`, `Solution-Blueprint.md`, `Project-Requirement.md`, `Tech-Stack.md`, `Decision-Log.md`).
 5. **Phase Governance:** Follow the two-gate milestone lifecycle (`PHASE-XX-START` and `PHASE-XX-COMPLETION`) to unblock child work units without circular deadlock.

@@ -37,10 +37,10 @@ The `system-design-engineering` skill governs system-level architecture analysis
 2. **Back-of-the-Envelope Calculations:** Deterministically calculate RPS, peak surge (3x multiplier), storage growth, network bandwidth, and Pareto 80/20 cache sizing.
 3. **Monolith-First Rule:** Start with a Modular Monolith. Microservices require measurable write scale (>10k WPS) or independent organizational bounded contexts.
 4. **C4 Modeling:** Document architecture across Context, Container, Component, and Deployment perspectives.
-5. **Real-World Case Studies:** Reference OpenClone's 20 production case studies (`CS-01` to `CS-20`).
+5. **Real-World Case Studies:** Reference Open Incursion's 20 production case studies (`CS-01` to `CS-20`).
 
 ## 3. Implementation Engine
-- `src/openclone/system_design/capacity.py` (`CapacityEstimator`)
-- `src/openclone/system_design/decision_engine.py` (`SystemDesignDecisionEngine`, `ADRGenerator`)
-- `src/openclone/system_design/case_studies.py` (`SystemDesignCatalogue`)
-- `src/openclone/system_design/diagrams.py` (`SystemDiagramGenerator`)
+- `src/open_incursion/system_design/capacity.py` (`CapacityEstimator`)
+- `src/open_incursion/system_design/decision_engine.py` (`SystemDesignDecisionEngine`, `ADRGenerator`)
+- `src/open_incursion/system_design/case_studies.py` (`SystemDesignCatalogue`)
+- `src/open_incursion/system_design/diagrams.py` (`SystemDiagramGenerator`)

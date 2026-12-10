@@ -1,6 +1,6 @@
-# OpenClone Memory Subsystem
+# Open Incursion Memory Subsystem
 
-The `memory/` directory houses the persistent memory vault, knowledge indexing, and session memory stores for the OpenClone framework.
+The `memory/` directory houses the persistent memory vault, knowledge indexing, and session memory stores for the Open Incursion framework.
 
 ## Structure
 

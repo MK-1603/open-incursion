@@ -18,7 +18,7 @@ python skills/uiux-audit/scripts/run_audit.py --target examples/anvil-school --o
 ```
 
 ## Scoring & Hard-Fail Rules
-- Runs all 25 auditors in `src/openclone/uiux/auditors.py` (`ALL_SPECIALIZED_AUDITORS`).
+- Runs all 25 auditors in `src/open_incursion/uiux/auditors.py` (`ALL_SPECIALIZED_AUDITORS`).
 - Computes overall score `0-100` (mean auditor score).
 - **HARD FAIL:** Any `critical` accessibility finding (`wcag-*`, `focus-visible-missing`, `outline-suppressed`, `clickable-div-span`, `img-missing-alt`, `unlabeled-form-control`, `zoom-disabled-meta`) forces `passed: false` regardless of numeric score.
 - **Bounded Repair Loop:** Up to `5` iterations targeting threshold `>= 90` with `0` critical findings.

@@ -38,7 +38,7 @@ Open Incursion follows these principles:
 
 ## 3. Supported Versions
 
-Open Incursion is currently in its early repository foundation stage (`< 0.1.0`). No production software releases have been published yet.
+Open Incursion is currently at version `0.1.0` (pre-release / active development). No production software releases have been published yet.
 
 | Version | Supported |
 | :--- | :--- |

@@ -47,7 +47,7 @@ verification:
 
 # Distributed Systems Engineering — Specialist Skill
 **Version:** `1.0.0` | **Category:** `distributed` | **Maturity:** `L5_VERIFIED`  
-**Governing Standard:** OpenClone Backend & Distributed Intelligence  
+**Governing Standard:** Open Incursion Backend & Distributed Intelligence  
 **Workforce Alignment:** `distributed-systems-engineer`, `principal-architect`
 
 ---

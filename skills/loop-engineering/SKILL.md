@@ -14,7 +14,7 @@ maturity: L5_VERIFIED
 **Specification:** `docs/engineering-coverage/SPECIFICATIONS/49-loop-engineering.md`
 
 ## 1. Purpose
-Executes bounded, observable, crash-recoverable feedback loops (`src.openclone.loop.LoopEngine`) so test failures, build errors, and runtime faults are analyzed, atomically repaired when authorized, re-verified against regression checks, and rolled back on failure.
+Executes bounded, observable, crash-recoverable feedback loops (`src.open_incursion.loop.LoopEngine`) so test failures, build errors, and runtime faults are analyzed, atomically repaired when authorized, re-verified against regression checks, and rolled back on failure.
 
 ## 2. Trigger Conditions
 - **Triggers:** `loop engineering`, `ralph loop`, `bounded retry`, `test repair`, `self-healing loop`, `execute-verify loop`, `auto repair`, `failure analysis`
@@ -24,13 +24,13 @@ Executes bounded, observable, crash-recoverable feedback loops (`src.openclone.l
 - Target workspace path, verification command (`pytest` or build command), optional regression command, `BudgetConfig` (`max_attempts`, `max_tokens`, `max_duration_seconds`, `max_tool_calls`), and optional authorized `RepairStrategyFn`.
 
 ## 4. Required Tools
-- `src.openclone.loop.LoopEngine` / `LoopController`
-- `src.openclone.loop.FailureAnalyzer` & `RepairExecutor`
-- `src.openclone.loop.LoopVerifier` (strictly non-silent command verification)
+- `src.open_incursion.loop.LoopEngine` / `LoopController`
+- `src.open_incursion.loop.FailureAnalyzer` & `RepairExecutor`
+- `src.open_incursion.loop.LoopVerifier` (strictly non-silent command verification)
 
 ## 5. Execution Workflow
-1. `PLAN`: Resolve verification targets and initialize checkpoints in `.openclone/loop_state/`.
-2. `EXECUTE` & `OBSERVE`: Execute primary action inside harness boundary (`openclone.harness`).
+1. `PLAN`: Resolve verification targets and initialize checkpoints in `.Open Incursion/loop_state/`.
+2. `EXECUTE` & `OBSERVE`: Execute primary action inside harness boundary (`Open Incursion.harness`).
 3. `TEST`: Run real verification command via `LoopVerifier`.
 4. `ANALYZE`: Classify failure category (`test_failure`, `build_failure`, `import_failure`, `type_error`, `lint_error`, `runtime_exception`, `integration_failure`, `security_failure`, `configuration_failure`, `syntax_error`, `timeout`).
 5. `REPAIR`: Apply AST-validated, workspace-confined patches with backup snapshots.

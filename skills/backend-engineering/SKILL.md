@@ -11,7 +11,7 @@ maturity: L5_VERIFIED
 # Backend Engineering Skill (`backend-engineering`)
 
 **Version:** `2.2.0` | **Category:** `backend` | **Precedence:** `19` | **Maturity:** `L5_VERIFIED`  
-**Governing Standard:** OpenClone Universal Engineering Intelligence  
+**Governing Standard:** Open Incursion Universal Engineering Intelligence  
 
 ---
 

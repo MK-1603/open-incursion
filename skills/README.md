@@ -1,12 +1,12 @@
-# OpenClone Specialist Skills Directory
+# Open Incursion Specialist Skills Directory
 **Canonical Specialist Skills Directory for System Design, Backend, Communication & Frontend Engineering**  
-*Managed by `src/openclone/skills/engine.py` | Registered in `framework/registries/SKILL-REGISTRY.md`*
+*Managed by `src/open_incursion/skills/engine.py` | Registered in `framework/registries/SKILL-REGISTRY.md`*
 
 ---
 
 ## 1. Directory Overview
 
-This directory contains reusable, versioned, independently verifiable engineering skills bundled with OpenClone:
+This directory contains reusable, versioned, independently verifiable engineering skills bundled with Open Incursion:
 
 ### UI/UX, Design Systems & Frontend
 - [`ux-pro/`](ux-pro/SKILL.md) — **UX Pro Skill (v1.0.0, Precedence 8)**: User research, product UX, information architecture, primary user journeys, critical task decision flows, interaction models, UX writing, and usability testing.

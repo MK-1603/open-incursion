@@ -1,4 +1,4 @@
-# OpenClone Native Specialist Agents
+# Open Incursion Native Specialist Agents
 
 This directory contains native Antigravity specialist agent definitions conforming to the official Antigravity plugin specification.
 

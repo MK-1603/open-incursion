@@ -34,4 +34,4 @@ Governs mobile and web push notifications, device token storage, VAPID key signi
 - **Collapse Keys & Badges:** Use collapse keys to prevent stale notification clutter; manage server-side badge counts.
 
 ## 3. Engine Reference
-- `src/openclone/communication/providers.py` (`FcmPushProvider`, `BasePushProvider`)
+- `src/open_incursion/communication/providers.py` (`FcmPushProvider`, `BasePushProvider`)

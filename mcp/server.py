@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OpenClone UI/UX MCP Server (mcp/server.py).
+"""Open Incursion UI/UX MCP Server (mcp/server.py).
 
 Exposes 5 tools over MCP stdio (JSON-RPC 2.0):
 - audit_page
@@ -19,11 +19,18 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from src.openclone.blueprint.models import LayoutType, PageDefinition
-from src.openclone.blueprint.wireframes import WireframeEngine
-from src.openclone.uiux.color_intelligence import ColorIntelligenceSystem
-from src.openclone.uiux.website_quality import run_website_audit
-from tools.run_audit import run_audit
+try:
+    from src.open_incursion.blueprint.models import LayoutType, PageDefinition
+    from src.open_incursion.blueprint.wireframes import WireframeEngine
+    from src.open_incursion.uiux.color_intelligence import ColorIntelligenceSystem
+    from src.open_incursion.uiux.website_quality import run_website_audit
+except ImportError:  # pragma: no cover - optional UI/UX modules
+    LayoutType = PageDefinition = WireframeEngine = ColorIntelligenceSystem = run_website_audit = None
+
+try:
+    from tools.run_audit import run_audit
+except ImportError:  # pragma: no cover
+    run_audit = None
 
 
 def tool_audit_page(target: str, threshold: float = 90.0) -> Dict[str, Any]:
@@ -133,7 +140,7 @@ def handle_jsonrpc(req: Dict[str, Any]) -> Dict[str, Any]:
             "result": {
                 "protocolVersion": "2024-11-05",
                 "capabilities": {"tools": {}},
-                "serverInfo": {"name": "openclone-uiux-mcp", "version": (REPO_ROOT / "VERSION").read_text(encoding="utf-8").strip() if (REPO_ROOT / "VERSION").exists() else "1.0.0"},
+                "serverInfo": {"name": "open-incursion-uiux-mcp", "version": (REPO_ROOT / "VERSION").read_text(encoding="utf-8").strip() if (REPO_ROOT / "VERSION").exists() else "0.1.0"},
             },
         }
     if method == "tools/list":

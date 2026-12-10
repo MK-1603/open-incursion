@@ -50,7 +50,7 @@ verification:
 # Design System Engineering — Specialist Skill
 
 **Version:** `1.0.0` | **Category:** `design` | **Maturity:** `L5_VERIFIED`  
-**Governing Standard:** OpenClone UX & Frontend Engineering Intelligence  
+**Governing Standard:** Open Incursion UX & Frontend Engineering Intelligence  
 **Workforce Alignment:** `design-systems-engineer`, `ui-designer`
 
 ---
@@ -115,7 +115,7 @@ Establish maintainable, scalable, accessible, and mathematically harmonious desi
 
 ### E. Design Governance
 
-1. **Zero Ad-Hoc Styling:** Prohibit arbitrary pixel or hex values (`p-[17px]`, `text-[var(--arbitrary)]`) in feature code. All styles must reference design tokens from `src/openclone/uiux/tokens.py` (`--gutter`, `--nav-h`, semantic surface/ink tokens).
+1. **Zero Ad-Hoc Styling:** Prohibit arbitrary pixel or hex values (`p-[17px]`, `text-[var(--arbitrary)]`) in feature code. All styles must reference design tokens from `src/open_incursion/uiux/tokens.py` (`--gutter`, `--nav-h`, semantic surface/ink tokens).
 2. **Component Versioning & Deprecation:** Maintain backward-compatible component APIs. Mark deprecated props with `@deprecated` docstrings and clear migration instructions.
 
 ### F. Platform & Framework Adaptation
@@ -133,7 +133,7 @@ When implementing or upgrading a design system, document:
 3. **Typography Scale Specification**
 4. **Spacing & Elevation Token Map**
 5. **Component Primitives Contract & Variant Table**
-6. **Theme Configuration Strategy:** Export all semantic tokens, `--gutter`, and `--nav-h` from `src/openclone/uiux/tokens.py` (`export_premium_css()`), inject `[data-theme]` pre-paint via inline script in `<head>` to eliminate FOUC, and support `prefers-color-scheme`, `forced-colors`, and `prefers-contrast`.
+6. **Theme Configuration Strategy:** Export all semantic tokens, `--gutter`, and `--nav-h` from `src/open_incursion/uiux/tokens.py` (`export_premium_css()`), inject `[data-theme]` pre-paint via inline script in `<head>` to eliminate FOUC, and support `prefers-color-scheme`, `forced-colors`, and `prefers-contrast`.
 
 ## 4. Changelog
 

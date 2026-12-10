@@ -11,7 +11,7 @@ maturity: L5_VERIFIED
 # AI Engineering Skill (`ai-engineering`)
 
 **Version:** `2.2.0` | **Category:** `ai-ml` | **Precedence:** `22` | **Maturity:** `L5_VERIFIED`  
-**Governing Standard:** OpenClone Universal Engineering Intelligence  
+**Governing Standard:** Open Incursion Universal Engineering Intelligence  
 
 ---
 

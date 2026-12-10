@@ -58,7 +58,7 @@ verification:
 # Frontend Engineering — Specialist Skill
 
 **Version:** `1.0.0` | **Category:** `frontend` | **Maturity:** `L5_VERIFIED`  
-**Governing Standard:** OpenClone UX & Frontend Engineering Intelligence  
+**Governing Standard:** Open Incursion UX & Frontend Engineering Intelligence  
 **Workforce Alignment:** `frontend-architect`, `frontend-engineer`, `web-performance-engineer`
 
 ---
@@ -151,7 +151,7 @@ Build robust, maintainable, performant, and production-grade client-side applica
 
 1. **Zero Dead Left/Right Gaps:** Root page shells and sections must span `w-full` with symmetric inline gutters (`padding-inline: clamp(16px, 3vw, 48px)` / `px-4 sm:px-6 lg:px-8`). Never wrap full-page sections in unmotivated narrow centered containers (`mx-auto max-w-3xl/4xl/5xl`) that leave dead empty whitespace on the left and right edges on desktop viewports.
 2. **Equal Left & Right Content Edges:** Every block inside a page or dashboard must align to the same `.wrap` / grid left and right content edges without horizontal overflow (`scrollWidth <= innerWidth`).
-3. **Centralized UI Ecosystem Integration:** Discover and vet external UI components via `openclone.uiux.ecosystem` (`Uilora`, `ForgeUI`, `Uiverse`, `Forge UI`) paired with `HallmarkFrontendEngine`, `ImpeccableAuditor`, and browser verification (`Chrome DevTools MCP` + `Playwright CLI`).
+3. **Centralized UI Ecosystem Integration:** Discover and vet external UI components via `open_incursion.uiux.ecosystem` (`Uilora`, `ForgeUI`, `Uiverse`, `Forge UI`) paired with `HallmarkFrontendEngine`, `ImpeccableAuditor`, and browser verification (`Chrome DevTools MCP` + `Playwright CLI`).
 
 ### J. Package Manager Standard (`npm` Only) & Frontend Testing
 
@@ -179,7 +179,7 @@ This skill supports modern frontend ecosystems without imposing an arbitrary fra
 2. **Package & Build Standard (`npm` Only):** Run all package management, type checks, lints, and production builds strictly with `npm` (`npm install`, `npm run lint`, `npm run build`); never emit `pnpm` commands.
 3. **Typed API & Contract Handoff -> ([backend-engineering](../backend-engineering/SKILL.md)):** Synchronize Zod/TypeScript DTOs with OpenAPI 3.1 backend endpoints, implement full state coverage (`LOADING`, `EMPTY`, `ERROR`, `OFFLINE`, `VALIDATION_ERROR`), and handle request cancellation/retries.
 4. **AI UX Integration <- ([ai-engineering](../ai-engineering/SKILL.md)):** Render streamed structured outputs safely, sanitize Markdown/HTML outputs against XSS, and keep all model credentials strictly server-side.
-5. **Layout & Token Integration:** Consume `--gutter`, `--nav-h`, and semantic tokens generated from `src/openclone/uiux/tokens.py` (`export_premium_css()`).
+5. **Layout & Token Integration:** Consume `--gutter`, `--nav-h`, and semantic tokens generated from `src/open_incursion/uiux/tokens.py` (`export_premium_css()`).
 
 ## 5. Changelog
 

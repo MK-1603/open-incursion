@@ -34,4 +34,4 @@ Governs bidirectional WebSocket communication, Server-Sent Events (SSE) streamin
 - **Presence & Rooms:** Decouple socket connections from user IDs to support multi-device user presence; room-based broadcast isolation.
 
 ## 3. Engine Reference
-- `src/openclone/communication/realtime.py` (`WebSocketSessionManager`, `WebSocketConnection`)
+- `src/open_incursion/communication/realtime.py` (`WebSocketSessionManager`, `WebSocketConnection`)

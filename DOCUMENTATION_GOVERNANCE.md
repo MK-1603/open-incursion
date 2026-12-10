@@ -2,7 +2,7 @@
 
 **Status:** `ACTIVE`  
 **Owner:** Platform & Governance Maintainers  
-**Applies To:** All Markdown, specification, audit, and report artifacts in `open-incursion-private` (complementing `docs/architecture/DOCUMENTATION_GOVERNANCE.md` and `GOVERNANCE.md`).
+**Applies To:** All Markdown, specification, audit, and report artifacts in `open-incursion` (complementing `docs/architecture/DOCUMENTATION_GOVERNANCE.md` and `GOVERNANCE.md`).
 
 ---
 
@@ -37,7 +37,7 @@ ACTIVE ──► REVIEWED ──► SUPERSEDED ──► ARCHIVED ──► REMO
 | **Domain Engineering Docs** | `documentation/security/`, `documentation/debugging/`, `documentation/engineering-references/` | Deep-dive operational guides and clean-room external reference analyses. | `ACTIVE` / `REVIEWED`. |
 | **Live LLM Context vs. Catalogues** | `docs/knowledge/` (`< 12 KB`) vs. `docs/knowledge-catalogues/`, `docs/reference/` | Fast MCP prompt context (`docs/knowledge/`) vs. comprehensive reference catalogues. | `ACTIVE`. |
 | **Tool-Specific Instruction Adapters** | `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/uiux.mdc`, `.github/copilot-instructions.md`, `.rules`, `CONVENTIONS.md` | Machine-generated adapters built by `tools/build_adapters.py`. | `ACTIVE` (auto-generated). |
-| **Historical Archive** | `docs/archive/` (including `docs/archive/openclone/`), `archive/` | Historical release reports, legacy audits, blueprints, and past prompts. | `SUPERSEDED` / `ARCHIVED`. |
+| **Historical Archive** | `docs/archive/`, `archive/` | Historical release reports, legacy audits, blueprints, and past prompts. | `SUPERSEDED` / `ARCHIVED`. |
 
 ---
 

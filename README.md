@@ -108,23 +108,38 @@ Open Incursion is being designed to support a broad spectrum of software enginee
 
 Open Incursion provides a **browser-first engineering intelligence platform** (`Python 3.10+` standard library, zero external runtime dependencies).
 
-### Quick Start (Local Platform)
+### Quick Start (Local Platform & CLI)
 
 ```bash
 # 1. Clone the repository
 git clone https://github.com/MK-1603/open-incursion.git
 cd open-incursion
 
-# 2. Run the automated test suite (requires pytest)
+# 2. Install in editable mode with development dependencies
+pip install -e ".[dev]"
+
+# 3. Verify the CLI installation (prints: Open Incursion 0.1.0)
+open-incursion --version
+open-incursion --help
+
+# 4. Run the automated test suite
 python -m pytest tests/ -v
 
-# 3. Start the Open Incursion Web Platform (default: http://127.0.0.1:8787)
-python -m src.open_incursion.platform.server
+# 5. Start the Open Incursion Web Platform (default: http://127.0.0.1:8787)
+open-incursion
+# Or explicitly with options:
+open-incursion platform --host 127.0.0.1 --port 8787 --env development
 ```
+
+### CLI Commands (Implemented vs. Planned)
+
+- **Implemented (`0.1.0`):** `platform` (default when no subcommand is given), `version`, `status`, `doctor`, `agents`, `skills`, `workflows`, `mcp`, `security`, `debug`
+- **Planned (return `not yet implemented`):** `init`, `architecture`, `develop`, `review`, `integrations`, `memory`, `projects`, `repositories`, `config`, `test`, `deploy`
 
 ### Core Platform Capabilities
 
-- **Web Platform & REST/SSE API (`src/open_incursion/platform/server.py`):** 14-section browser UI with live SSE monitoring (`/api/v1/events`), planning execution (`/api/v1/planning/execute`), independent review (`/api/v1/review/run`), security audits (`/api/v1/security/*`), and diagnostics (`/api/v1/debugger/*`).
+- **CLI & Command Registry (`src/open_incursion/cli/`):** `open-incursion` entrypoint (`pyproject.toml`) with `CommandRegistry` routing implemented platform, inspection, security, and diagnostic commands.
+- **Web Platform & REST/SSE API (`src/open_incursion/platform/server.py`):** Browser UI with live SSE monitoring (`/api/v1/events`), planning execution (`/api/v1/planning/execute`), independent review (`/api/v1/review/run`), security audits (`/api/v1/security/*`), and diagnostics (`/api/v1/debugger/*`).
 - **Master Orchestrator (`src/open_incursion/engine/master.py`):** Coordinates `new_project`, `existing_project` (read-only audit), and `implementation_planning` modes.
 - **Security & RBAC (`src/security/`):** 19 SaaS security controls and deny-by-default RBAC debugger (`12` attack/escalation scenarios).
 - **Diagnostics (`src/debugger/`):** 15-component debugger, root cause analyzer, controlled patch proposals, and regression verification.
@@ -149,8 +164,8 @@ Open Incursion is intended to integrate across AI-assisted development tools, te
 
 | Category | Status | Notes |
 | :--- | :--- | :--- |
-| Terminal / CLI Environments | Planned | Cross-shell support intended; not yet implemented |
-| Windows / macOS / Linux | Planned | Cross-platform compatibility intended; not yet verified |
+| Python CLI (`open-incursion`) | Implemented (`0.1.0`) | Core platform, inspection, security, and debug commands active; workflow commands (`init`, `develop`, etc.) planned |
+| Windows / macOS / Linux | Partial | Tested on Python 3.10+ locally; full cross-platform CI matrix planned |
 
 ---
 
@@ -173,28 +188,23 @@ The scenarios below illustrate the **intended practical use cases** for Open Inc
 
 Existing repository documentation:
 
-- [Repository Overview (README)](README.md)
-- [Architecture Overview](docs/ARCHITECTURE.md)
-- [Engineering Baseline](docs/reports/engineering-baseline.md)
-- [Instruction Governance](docs/architecture/instruction-governance.md)
-- [Repository Structure](REPOSITORY_STRUCTURE.md)
-- [Documentation Governance](DOCUMENTATION_GOVERNANCE.md)
-- [Security Policy](SECURITY.md)
-- [Recovery & Backup Guide](docs/RECOVERY.md)
-- [Apache License 2.0 (LICENSE)](LICENSE)
-- [Security Documentation](documentation/security/SECURITY_ARCHITECTURE.md)
-- [Debugging Documentation](documentation/debugging/DEBUGGER_ARCHITECTURE.md)
+- **Getting Started:** [Installation](docs/getting-started/installation.md) · [Quick Start](docs/getting-started/quickstart.md) · [First Project](docs/getting-started/first-project.md)
+- **CLI & Platform:** [CLI Commands](docs/cli/commands.md) · [CLI Examples](docs/cli/examples.md) · [MCP Integration](docs/integrations/mcp.md)
+- **Architecture:** [Overview](docs/architecture/overview.md) · [Core Engine](docs/architecture/core-engine.md) · [Integration Architecture](docs/architecture/integration-architecture.md) · [Architecture Reference](docs/ARCHITECTURE.md)
+- **Development & Testing:** [Setup](docs/development/setup.md) · [Testing](docs/development/testing.md) · [Engineering Baseline](docs/reports/engineering-baseline.md) · [Identity Migration Report](docs/development/IDENTITY_MIGRATION_REPORT.md)
+- **Security & Governance:** [Security Overview](docs/security/security-overview.md) · [Security Policy](SECURITY.md) · [Recovery Guide](docs/RECOVERY.md) · [Repository Structure](REPOSITORY_STRUCTURE.md) · [Documentation Governance](DOCUMENTATION_GOVERNANCE.md)
+- **Licensing & Attribution:** [Apache License 2.0 (LICENSE)](LICENSE) · [Open-Source Attributions (NOTICE)](NOTICE)
 
 ---
 
 ## Project Status
 
-Open Incursion is in **active platform development** (`0.1.0-alpha`) and is **not yet packaged for production distribution**.
+Open Incursion is at version **`0.1.0`** (active pre-release development) and is **not yet published to PyPI**.
 
 | Status | Items |
 | :--- | :--- |
-| **Available** | Unified non-CLI platform (`src/open_incursion/`), 19-control Security Engine & RBAC Debugger (`src/security/`), 15-component Debugger (`src/debugger/`), OpenClone core modules (`src/openclone/`), curated agents/skills/workflows/MCP/memory, 21 automated tests, and full architecture/security/debugging documentation |
-| **In Development** | Live external provider adapters and expanded UI workflows |
+| **Available** | `open-incursion` CLI & `PlatformServer` (`src/open_incursion/`), 19-control Security Engine & RBAC Debugger (`src/security/`), 15-component Debugger (`src/debugger/`), curated `agents/`, `skills/`, `mcp/`, `memory/`, `core/`, automated pytest suite (`tests/`), and architecture/security/debugging documentation |
+| **In Development** | Live external provider adapters, expanded UI workflows, and additional CLI subcommands (`init`, `architecture`, `develop`, `review`, `integrations`, `memory`, `projects`, `repositories`, `config`, `test`, `deploy`) |
 | **Planned** | Packaged PyPI/container distribution and verified external IDE extensions |
 
 ---
@@ -223,7 +233,8 @@ Open Incursion operates under a **sole-maintainer** governance model:
 
 Open Incursion is licensed under the **Apache License, Version 2.0** (`Apache-2.0`).
 
-See the [LICENSE](LICENSE) file for the complete official license text.
+- See [LICENSE](LICENSE) for the complete official license text.
+- See [NOTICE](NOTICE) and the [Engineering Baseline](docs/reports/engineering-baseline.md) for open-source attributions and historical engineering records.
 
 ---
 

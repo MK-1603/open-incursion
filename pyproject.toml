@@ -17,11 +17,12 @@ dev = [
 ]
 
 [project.scripts]
+open-incursion = "src.open_incursion.cli.main:main"
 open-incursion-platform = "src.open_incursion.platform.server:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["src*"]
+include = ["src", "src.open_incursion*", "src.security*", "src.debugger*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

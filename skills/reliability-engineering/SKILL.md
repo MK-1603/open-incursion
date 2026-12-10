@@ -50,7 +50,7 @@ verification:
 
 # Reliability & Resilience Engineering — Specialist Skill
 **Version:** `1.0.0` | **Category:** `reliability` | **Maturity:** `L5_VERIFIED`  
-**Governing Standard:** OpenClone SRE & Reliability Intelligence  
+**Governing Standard:** Open Incursion SRE & Reliability Intelligence  
 **Workforce Alignment:** `site-reliability-engineer`, `reliability-test-engineer`
 
 ---

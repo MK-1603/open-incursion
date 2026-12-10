@@ -50,7 +50,7 @@ verification:
 
 # API Engineering — Specialist Skill
 **Version:** `1.0.0` | **Category:** `api` | **Maturity:** `L5_VERIFIED`  
-**Governing Standard:** OpenClone Backend & API Intelligence  
+**Governing Standard:** Open Incursion Backend & API Intelligence  
 **Workforce Alignment:** `api-architect`, `backend-engineer`, `integration-architect`
 
 ---

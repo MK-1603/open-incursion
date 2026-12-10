@@ -51,7 +51,7 @@ verification:
 
 # Database Engineering — Specialist Skill
 **Version:** `1.0.0` | **Category:** `database` | **Maturity:** `L5_VERIFIED`  
-**Governing Standard:** OpenClone Backend & Database Intelligence  
+**Governing Standard:** Open Incursion Backend & Database Intelligence  
 **Workforce Alignment:** `database-architect`, `database-engineer`
 
 ---
