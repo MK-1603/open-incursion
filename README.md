@@ -1,0 +1,232 @@
+<div align="center">
+
+<img src="assets/branding/logo/open-incursion-logo-transparent.png" alt="Open Incursion Logo" width="520" />
+
+# Open Incursion
+
+**One Core. Every Engineering Workflow.**
+
+*An open-source software engineering framework designed to help developers engineer, build, automate, validate, and refine software-based systems across technologies, platforms, and engineering domains.*
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License: Apache 2.0" height="22" /></a>
+  <a href="#project-status"><img src="https://img.shields.io/badge/Status-Early_Foundation-orange.svg" alt="Status: Early Foundation" height="22" /></a>
+  <a href="#maintenance-and-governance"><img src="https://img.shields.io/badge/Governance-Sole_Maintainer-lightgrey.svg" alt="Governance: Sole Maintainer" height="22" /></a>
+</p>
+
+</div>
+
+---
+
+## Table of Contents
+
+- [Introduction](#introduction)
+- [Why Open Incursion?](#why-open-incursion)
+- [Vision and Mission](#vision-and-mission)
+- [What Can You Build?](#what-can-you-build)
+- [How to Use Open Incursion](#how-to-use-open-incursion)
+- [Development Environments](#development-environments)
+- [Examples and Use Cases](#examples-and-use-cases)
+- [Project Documentation](#project-documentation)
+- [Project Status](#project-status)
+- [Security and Privacy](#security-and-privacy)
+- [Maintenance and Governance](#maintenance-and-governance)
+- [License](#license)
+- [Ownership](#ownership)
+- [Closing Statement](#closing-statement)
+
+---
+
+## Introduction
+
+**Open Incursion** is an open-source software engineering framework designed to help developers engineer, build, automate, validate, and refine software-based systems across different technologies, platforms, and engineering domains.
+
+It aims to provide a structured and extensible engineering foundation for creating everything from applications and developer utilities to complex software platforms, automation systems, artificial intelligence solutions, machine learning models, frameworks, libraries, and software engines.
+
+Open Incursion is **not** positioned as merely:
+
+- An AI coding assistant
+- A chatbot
+- A code generator
+- An application builder restricted to one platform
+- A collection of prompts
+- A single-purpose automation tool
+
+Its broader purpose is to support the end-to-end engineering process behind creating and improving reliable software-based systems.
+
+### Intended Audience
+
+Open Incursion is designed for a broad developer audience, including:
+
+- Software engineers and application developers
+- AI, machine learning, and automation engineers
+- Technical teams and solo builders
+
+---
+
+## Why Open Incursion?
+
+Modern software development has access to more knowledge, tooling, and AI capability than ever before. Yet a persistent gap remains between **knowing how to write code** and **consistently engineering reliable software systems**.
+
+When building non-trivial software, teams and solo developers frequently encounter:
+
+- **Inconsistent execution:** Ad-hoc workflows that produce uneven results across tasks, modules, or contributors.
+- **Incomplete implementations:** Solutions that handle the happy path but miss edge cases, error handling, or operational requirements.
+- **Integration issues:** Components that work in isolation but fail when wired together across frontends, backends, data pipelines, or external services.
+- **Insufficient validation:** Missing verification, weak testing discipline, and late discovery of regressions.
+
+Structured engineering processes matter because reliability is rarely an accident. Open Incursion is motivated by the need to bridge the gap between capability and execution—bringing repeatable structure, architectural clarity, and systematic validation to every stage of software creation.
+
+---
+
+## Vision and Mission
+
+- **Vision:** A unified, extensible open-source engineering foundation capable of supporting every software engineering workflow across stacks, platforms, and domains.
+- **Mission:** Equip developers with structured, repeatable engineering workflows that turn concepts into well-architected, validated, and maintainable software systems.
+
+### Core Philosophy
+
+> **From an idea to an engineered system.**
+
+---
+
+## What Can You Build?
+
+Open Incursion is being designed to support a broad spectrum of software engineering domains. The categories below represent the **intended application and engineering scope** of the framework—not currently implemented features:
+
+| Category | Intended Domains |
+| :--- | :--- |
+| **Applications** | Web Applications, Mobile Applications, Desktop Applications, Command-Line Applications |
+| **Platforms & Services** | Backend Systems, SaaS Platforms, Enterprise Applications |
+| **Automation & Intelligence** | Automation Systems, AI Applications, Machine Learning Models |
+| **Core & Tooling** | Software Engines, Frameworks and Libraries, Developer Tools |
+| **Data & Infrastructure** | Data Engineering Systems, Infrastructure Software, Experimental Software |
+
+---
+
+## How to Use Open Incursion
+
+> **Note:** Open Incursion is currently in its initial repository foundation stage. Installation packages, CLI commands, and runtime implementations are **forthcoming** and are not yet available in this repository.
+
+Once implemented and released, the intended user-facing journey will follow these steps:
+
+1. **Install Open Incursion** — Install the framework via the official distribution method *(forthcoming)*.
+2. **Configure the environment** — Set up required local or project-level configuration *(forthcoming)*.
+3. **Connect a compatible development environment** — Link Open Incursion with your preferred editor, terminal, or AI-assisted tooling *(forthcoming)*.
+4. **Initialize a project** — Bootstrap Open Incursion within a new or existing workspace *(forthcoming)*.
+5. **Describe the software to be built** — Define the system goals, constraints, and requirements *(forthcoming)*.
+6. **Use the available engineering workflows** — Apply structured workflows for architecture, planning, and implementation *(forthcoming)*.
+7. **Develop and implement the project** — Build components iteratively using consistent engineering practices *(forthcoming)*.
+8. **Validate and refine the implementation** — Run verification, testing, and quality checks *(forthcoming)*.
+9. **Review the final result** — Audit deliverables and prepare the system for release or deployment *(forthcoming)*.
+
+---
+
+## Development Environments
+
+Open Incursion is intended to integrate across AI-assisted development tools, terminal environments, and major operating systems. Because the implementation is not yet published, **no environment is currently marked as supported or verified**.
+
+### AI-Assisted Development Tools
+
+| Environment | Status | Notes |
+| :--- | :--- | :--- |
+| Antigravity | Planned | Not verified |
+| Claude Code | Planned | Not verified |
+| ChatGPT | Planned | Not verified |
+| Gemini | Planned | Not verified |
+
+### Terminal & Operating Systems
+
+| Category | Status | Notes |
+| :--- | :--- | :--- |
+| Terminal / CLI Environments | Planned | Cross-shell support intended; not yet implemented |
+| Windows / macOS / Linux | Planned | Cross-platform compatibility intended; not yet verified |
+
+---
+
+## Examples and Use Cases
+
+The scenarios below illustrate the **intended practical use cases** for Open Incursion once the framework is implemented. They are design targets rather than completed demonstrations:
+
+- **Building a web application:** Structuring frontend, API, state management, and verification workflows for a modern web product.
+- **Building a mobile application:** Coordinating cross-platform UI, navigation, device integration, and testing workflows.
+- **Building a desktop application:** Managing native or cross-platform packaging, local persistence, and release validation.
+- **Creating a CLI tool:** Designing argument parsing, command ergonomics, error handling, and automated CLI tests.
+- **Developing an automation system:** Engineering reliable scheduled jobs, event-driven pipelines, and failure recovery.
+- **Developing an AI/ML solution:** Organizing data preparation, model evaluation, inference integration, and guardrails.
+- **Engineering a software engine:** Establishing modular core abstractions, performance benchmarks, and strict interface contracts.
+- **Creating a framework or library:** Enforcing public API design, documentation standards, versioning, and regression suites.
+
+---
+
+## Project Documentation
+
+Only currently existing repository files are linked below:
+
+- [Repository Overview (README)](README.md)
+- [Apache License 2.0 (LICENSE)](LICENSE)
+
+The following dedicated guides are **planned** as the framework implementation becomes available:
+
+- Installation Guide *(forthcoming)*
+- Getting Started Guide *(forthcoming)*
+- Usage Guide *(forthcoming)*
+- Environment Setup Guide *(forthcoming)*
+- Compatibility Matrix *(forthcoming)*
+- Troubleshooting Guide *(forthcoming)*
+
+---
+
+## Project Status
+
+Open Incursion is at the **initial repository foundation** stage and is **not production-ready**.
+
+| Status | Items |
+| :--- | :--- |
+| **Available** | Repository foundation, official project identity, Apache 2.0 license, `.gitignore`, approved logo and icon branding assets, and foundational documentation |
+| **In Development** | Public documentation structure and initial public interface definitions |
+| **Planned** | Installation tooling, core engineering workflows, environment integrations, detailed guides, and verified examples |
+
+---
+
+## Security and Privacy
+
+- **Responsible Security Reporting:** If you discover a security concern or potential vulnerability in this repository, please report it responsibly through [GitHub Issues](https://github.com/MK-1603/open-incursion/issues) without publicly disclosing sensitive details.
+- **Avoiding Credential Exposure:** Never commit API keys, tokens, `.env` files, private certificates, or local credentials to the repository. Note that `.gitignore` only prevents untracked files from being staged; it does not protect files that have already been committed.
+- **Configuration Hygiene:** Keep environment-specific secrets and local overrides outside version control.
+- **Public vs. Private Boundary:** This public repository contains public documentation, branding assets, and public interfaces only. Internal or proprietary engineering resources remain outside this public repository.
+
+---
+
+## Maintenance and Governance
+
+Open Incursion operates under a **sole-maintainer** governance model:
+
+- The project is maintained by its original creator, **Sai Krishnan S (MK-1603)**.
+- **External pull requests are not currently accepted.**
+- The maintainer controls project direction, architecture, and releases.
+- Bug reports, feedback, and suggestions may be submitted via [GitHub Issues](https://github.com/MK-1603/open-incursion/issues) for consideration.
+
+---
+
+## License
+
+Open Incursion is licensed under the **Apache License, Version 2.0** (`Apache-2.0`).
+
+See the [LICENSE](LICENSE) file for the complete official license text.
+
+---
+
+## Ownership
+
+- **Maintainer & Copyright Holder:** Sai Krishnan S (MK-1603)
+- **GitHub:** [MK-1603](https://github.com/MK-1603)
+- **Repository:** [https://github.com/MK-1603/open-incursion](https://github.com/MK-1603/open-incursion)
+
+---
+
+## Closing Statement
+
+**One Core. Every Engineering Workflow.**
+
+[https://github.com/MK-1603/open-incursion](https://github.com/MK-1603/open-incursion)
