@@ -188,17 +188,12 @@ The scenarios below illustrate the **intended practical use cases** for Open Inc
 
 Existing repository documentation:
 
-- [Repository Overview (README)](README.md)
-- [Architecture Overview](docs/ARCHITECTURE.md)
-- [Engineering Baseline](docs/reports/engineering-baseline.md)
-- [Instruction Governance](docs/architecture/instruction-governance.md)
-- [Repository Structure](REPOSITORY_STRUCTURE.md)
-- [Documentation Governance](DOCUMENTATION_GOVERNANCE.md)
-- [Security Policy](SECURITY.md)
-- [Recovery & Backup Guide](docs/RECOVERY.md)
-- [Apache License 2.0 (LICENSE)](LICENSE)
-- [Security Documentation](documentation/security/SECURITY_ARCHITECTURE.md)
-- [Debugging Documentation](documentation/debugging/DEBUGGER_ARCHITECTURE.md)
+- **Getting Started:** [Installation](docs/getting-started/installation.md) · [Quick Start](docs/getting-started/quickstart.md) · [First Project](docs/getting-started/first-project.md)
+- **CLI & Platform:** [CLI Commands](docs/cli/commands.md) · [CLI Examples](docs/cli/examples.md) · [MCP Integration](docs/integrations/mcp.md)
+- **Architecture:** [Overview](docs/architecture/overview.md) · [Core Engine](docs/architecture/core-engine.md) · [Integration Architecture](docs/architecture/integration-architecture.md) · [Architecture Reference](docs/ARCHITECTURE.md)
+- **Development & Testing:** [Setup](docs/development/setup.md) · [Testing](docs/development/testing.md) · [Engineering Baseline](docs/reports/engineering-baseline.md) · [Identity Migration Report](docs/development/IDENTITY_MIGRATION_REPORT.md)
+- **Security & Governance:** [Security Overview](docs/security/security-overview.md) · [Security Policy](SECURITY.md) · [Recovery Guide](docs/RECOVERY.md) · [Repository Structure](REPOSITORY_STRUCTURE.md) · [Documentation Governance](DOCUMENTATION_GOVERNANCE.md)
+- **Licensing & Attribution:** [Apache License 2.0 (LICENSE)](LICENSE) · [Open-Source Attributions (NOTICE)](NOTICE)
 
 ---
 
@@ -238,7 +233,8 @@ Open Incursion operates under a **sole-maintainer** governance model:
 
 Open Incursion is licensed under the **Apache License, Version 2.0** (`Apache-2.0`).
 
-See the [LICENSE](LICENSE) file for the complete official license text.
+- See [LICENSE](LICENSE) for the complete official license text.
+- See [NOTICE](NOTICE) and the [Engineering Baseline](docs/reports/engineering-baseline.md) for open-source attributions and the integrated OpenClone engineering foundation.
 
 ---
 
