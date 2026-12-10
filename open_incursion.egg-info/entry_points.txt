@@ -1,3 +1,0 @@
-[console_scripts]
-open-incursion = src.open_incursion.cli.main:main
-open-incursion-platform = src.open_incursion.platform.server:main

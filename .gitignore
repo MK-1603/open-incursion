@@ -28,6 +28,7 @@ build/
 out/
 coverage/
 *.tsbuildinfo
+*.egg-info/
 
 # Caches & Logs
 .cache/

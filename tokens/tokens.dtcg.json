@@ -1,0 +1,118 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "layout": {
+    "gutter": { "$type": "dimension", "$value": "clamp(16px, 3vw, 48px)" },
+    "nav-h": { "$type": "dimension", "$value": "64px" }
+  },
+  "motion": {
+    "ease-spring": { "$type": "cubicBezier", "$value": [0.16, 1, 0.3, 1] },
+    "duration-snap": { "$type": "duration", "$value": "150ms" },
+    "duration-smooth": { "$type": "duration", "$value": "250ms" }
+  },
+  "themes": {
+    "obsidian": {
+      "bg-primary": { "$type": "color", "$value": "#09090b" },
+      "bg-surface": { "$type": "color", "$value": "#121215" },
+      "bg-elevated": { "$type": "color", "$value": "#18181b" },
+      "border-subtle": { "$type": "color", "$value": "#27272a" },
+      "text-primary": { "$type": "color", "$value": "#fafafa" },
+      "text-secondary": { "$type": "color", "$value": "#a1a1aa" },
+      "accent-primary": { "$type": "color", "$value": "#ffffff" },
+      "accent-hover": { "$type": "color", "$value": "#e4e4e7" },
+      "accent-ink": { "$type": "color", "$value": "#09090b" },
+      "terminal-bg": { "$type": "color", "$value": "#111114" },
+      "terminal-text": { "$type": "color", "$value": "#e4e4e7" }
+    },
+    "light": {
+      "bg-primary": { "$type": "color", "$value": "#fafafa" },
+      "bg-surface": { "$type": "color", "$value": "#ffffff" },
+      "bg-elevated": { "$type": "color", "$value": "#f4f4f5" },
+      "border-subtle": { "$type": "color", "$value": "#e4e4e7" },
+      "text-primary": { "$type": "color", "$value": "#09090b" },
+      "text-secondary": { "$type": "color", "$value": "#52525b" },
+      "accent-primary": { "$type": "color", "$value": "#09090b" },
+      "accent-hover": { "$type": "color", "$value": "#27272a" },
+      "accent-ink": { "$type": "color", "$value": "#fafafa" },
+      "terminal-bg": { "$type": "color", "$value": "#f4f4f5" },
+      "terminal-text": { "$type": "color", "$value": "#18181b" }
+    },
+    "dark": {
+      "bg-primary": { "$type": "color", "$value": "#0b0f17" },
+      "bg-surface": { "$type": "color", "$value": "#111827" },
+      "bg-elevated": { "$type": "color", "$value": "#1f2937" },
+      "border-subtle": { "$type": "color", "$value": "#334155" },
+      "text-primary": { "$type": "color", "$value": "#f8fafc" },
+      "text-secondary": { "$type": "color", "$value": "#cbd5e1" },
+      "accent-primary": { "$type": "color", "$value": "#38bdf8" },
+      "accent-hover": { "$type": "color", "$value": "#7dd3fc" },
+      "accent-ink": { "$type": "color", "$value": "#09090b" },
+      "terminal-bg": { "$type": "color", "$value": "#0f172a" },
+      "terminal-text": { "$type": "color", "$value": "#e2e8f0" }
+    },
+    "swiss": {
+      "bg-primary": { "$type": "color", "$value": "#f8f7f4" },
+      "bg-surface": { "$type": "color", "$value": "#ffffff" },
+      "bg-elevated": { "$type": "color", "$value": "#f0eee9" },
+      "border-subtle": { "$type": "color", "$value": "#d6d3cd" },
+      "text-primary": { "$type": "color", "$value": "#141413" },
+      "text-secondary": { "$type": "color", "$value": "#57544e" },
+      "accent-primary": { "$type": "color", "$value": "#b91c1c" },
+      "accent-hover": { "$type": "color", "$value": "#991b1b" },
+      "accent-ink": { "$type": "color", "$value": "#ffffff" },
+      "terminal-bg": { "$type": "color", "$value": "#f0eee9" },
+      "terminal-text": { "$type": "color", "$value": "#141413" }
+    },
+    "glass": {
+      "bg-primary": { "$type": "color", "$value": "#0a0d14" },
+      "bg-surface": { "$type": "color", "$value": "#131926" },
+      "bg-elevated": { "$type": "color", "$value": "#1c2436" },
+      "border-subtle": { "$type": "color", "$value": "#2d3a54" },
+      "text-primary": { "$type": "color", "$value": "#f1f5f9" },
+      "text-secondary": { "$type": "color", "$value": "#94a3b8" },
+      "accent-primary": { "$type": "color", "$value": "#e2e8f0" },
+      "accent-hover": { "$type": "color", "$value": "#ffffff" },
+      "accent-ink": { "$type": "color", "$value": "#0a0d14" },
+      "terminal-bg": { "$type": "color", "$value": "#0f1522" },
+      "terminal-text": { "$type": "color", "$value": "#e2e8f0" }
+    },
+    "neu": {
+      "bg-primary": { "$type": "color", "$value": "#e6e9ef" },
+      "bg-surface": { "$type": "color", "$value": "#eef0f5" },
+      "bg-elevated": { "$type": "color", "$value": "#f5f7fa" },
+      "border-subtle": { "$type": "color", "$value": "#cbd2de" },
+      "text-primary": { "$type": "color", "$value": "#1e293b" },
+      "text-secondary": { "$type": "color", "$value": "#475569" },
+      "accent-primary": { "$type": "color", "$value": "#1e293b" },
+      "accent-hover": { "$type": "color", "$value": "#0f172a" },
+      "accent-ink": { "$type": "color", "$value": "#f8fafc" },
+      "terminal-bg": { "$type": "color", "$value": "#dfe3eb" },
+      "terminal-text": { "$type": "color", "$value": "#0f172a" }
+    },
+    "brutal": {
+      "bg-primary": { "$type": "color", "$value": "#fffdf5" },
+      "bg-surface": { "$type": "color", "$value": "#ffffff" },
+      "bg-elevated": { "$type": "color", "$value": "#fef3c7" },
+      "border-subtle": { "$type": "color", "$value": "#111111" },
+      "text-primary": { "$type": "color", "$value": "#111111" },
+      "text-secondary": { "$type": "color", "$value": "#374151" },
+      "accent-primary": { "$type": "color", "$value": "#111111" },
+      "accent-hover": { "$type": "color", "$value": "#27272a" },
+      "accent-ink": { "$type": "color", "$value": "#fffdf5" },
+      "terminal-bg": { "$type": "color", "$value": "#111111" },
+      "terminal-text": { "$type": "color", "$value": "#fffdf5" }
+    },
+    "custom": {
+      "bg-primary": { "$type": "color", "$value": "#09090b" },
+      "bg-surface": { "$type": "color", "$value": "#121215" },
+      "bg-elevated": { "$type": "color", "$value": "#18181b" },
+      "border-subtle": { "$type": "color", "$value": "#27272a" },
+      "text-primary": { "$type": "color", "$value": "#fafafa" },
+      "text-secondary": { "$type": "color", "$value": "#a1a1aa" },
+      "accent-primary": { "$type": "color", "$value": "#ffffff" },
+      "accent-hover": { "$type": "color", "$value": "#e4e4e7" },
+      "accent-ink": { "$type": "color", "$value": "#09090b" },
+      "terminal-bg": { "$type": "color", "$value": "#111114" },
+      "terminal-text": { "$type": "color", "$value": "#e4e4e7" }
+    }
+  }
+}
